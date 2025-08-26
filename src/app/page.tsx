@@ -163,7 +163,7 @@ export default function Home() {
           </Typography>
 
           <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={4}>
+            <Grid size={4}>
               {/* Mock QR Code */}
               <Paper
                 elevation={2}
@@ -183,7 +183,7 @@ export default function Home() {
               </Paper>
             </Grid>
 
-            <Grid item xs={12} md={8}>
+            <Grid size={8}>
               <Box textAlign={{ xs: "center", md: "left" }}>
                 <Typography variant="body1" sx={{ mb: 2, color: "#666" }}>
                   Your bio will appear here with a unique URL:
