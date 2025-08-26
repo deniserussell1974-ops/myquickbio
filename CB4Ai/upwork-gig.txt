@@ -1,0 +1,86 @@
+Proposal details
+Job details
+Developer Needed for MVP Website with QR Code Generation
+Full Stack Development Posted Aug 22, 2025
+Description:
+I’m looking for a developer to build a simple MVP website that allows users to:
+
+Create a short personal bio (text only, entered via mobile or desktop).
+
+Automatically generate a unique QR code linked to their bio page.
+
+Download or export the QR code (PNG or SVG) for label printing.
+
+C… moreMore/Less about
+View job posting
+Intermediate
+Experience level
+$20.00 - $30.00
+Hourly range
+Less than 30 hrs/week
+Hourly
+1 to 3 months
+Project length
+Skills and expertise
+JavaScriptWeb DevelopmentReactAPIPythonNode.js
+Your proposed terms
+Abelino's Profile
+General Profile
+Hourly rate
+Total amount the client will see on your proposal
+$20.00/hr
+You'll receive
+The estimated amount you'll receive after service fees
+$18.00/hr
+Rate increase
+Rate-increase term the client will see on your proposal
+
+None
+
+Cover letter
+Hi,
+
+I’d be excited to help you bring this MVP to life. Your description lines up closely with my experience building lightweight, mobile-friendly web applications with React, Node.js, and Python integrations.
+
+Here’s how I’d approach your project:
+
+MVP Website Flow: Build a clean, responsive interface where users enter their bio (desktop or mobile), generate a unique page, and instantly receive a downloadable QR code (PNG/SVG).
+
+QR Code Generation: Implement proven libraries (such as qrcode.react or Python-based solutions) to ensure fast and reliable QR output.
+
+Admin Dashboard: Set up a secure admin view so you can manage bios and users without needing a developer.
+
+Deployment & Handoff: Host on a secure, scalable platform (e.g., Vercel, AWS, or DigitalOcean). Provide documentation and walkthrough so you can manage it independently.
+
+Why me:
+
+Strong background in JavaScript/React, Node.js, and Python with proven QR code and API integration experience.
+
+Track record of shipping functional MVPs in 1–2 weeks without over-engineering.
+
+U.S.-based (Central Time Zone aligned), so communication will be quick and clear.
+
+Next Steps:
+If selected, I can provide a short project plan and estimated hours. My goal is to deliver a cost-effective, functional MVP that’s simple for you to manage and ready for user testing.
+
+Looking forward to collaborating and getting this live quickly.
+
+Best regards,
+Abel Chinchilla
+
+Messages
+
+Freelancer: Abelino Chinchilla, 🛰 CHINCHILLA AI
+Business Manager: Hailee Landin
+About the client
+Payment method verified
+Phone number verified
+Rating is 0 out of 5.
+0
+0.00 of 0 reviews
+USA
+Baton Rouge 5:16 PM
+2 jobs posted
+50% hire rate, 1 open job
+1 hire, 1 active
+Member since Aug 21, 2025
