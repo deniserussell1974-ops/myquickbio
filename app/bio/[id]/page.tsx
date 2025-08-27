@@ -79,7 +79,7 @@ export default function BioPage() {
         <h1>Bio Not Found</h1>
         <p>Sorry, this bio doesn't exist or has been removed.</p>
         <Link href="/" className="home-link">
-          Create Your Own Bio
+          Create your Bio and QR Code Here
         </Link>
         
         <style jsx>{`
@@ -140,7 +140,7 @@ export default function BioPage() {
         
         <div className="footer">
           <Link href="/" className="create-link">
-            Create Your Own Bio & QR Code
+            Create your Bio and QR Code Here
           </Link>
           <div className="powered-by">
             Powered by <strong>MyQuickBio.me</strong>
@@ -151,7 +151,7 @@ export default function BioPage() {
       <style jsx>{`
         .container {
           min-height: 100vh;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: #f9fafb;
           display: flex;
           align-items: center;
           justify-content: center;

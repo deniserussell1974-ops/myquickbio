@@ -4,22 +4,11 @@ import { useState } from 'react';
 import QRCode from 'qrcode';
 
 export default function Home() {
-  const [isSignedIn, setIsSignedIn] = useState(false);
   const [bio, setBio] = useState('');
   const [qrCode, setQrCode] = useState('');
+  const [qrCodeSvg, setQrCodeSvg] = useState('');
   const [bioId, setBioId] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
-
-  const mockSignIn = () => {
-    setIsSignedIn(true);
-  };
-
-  const mockSignOut = () => {
-    setIsSignedIn(false);
-    setBio('');
-    setQrCode('');
-    setBioId('');
-  };
 
   const generateQRCode = async () => {
     if (!bio.trim()) {
@@ -34,16 +23,31 @@ export default function Home() {
       localStorage.setItem(`bio_${uniqueId}`, bio);
       const mockUrl = `${window.location.origin}/bio/${uniqueId}`;
       
+      // Generate PNG QR code (optimized for mobile printing)
       const qrCodeDataURL = await QRCode.toDataURL(mockUrl, {
-        width: 300,
+        width: 400, // Larger for better mobile printing
         margin: 2,
         color: {
           dark: '#000000',
           light: '#FFFFFF'
-        }
+        },
+        errorCorrectionLevel: 'M' // Medium error correction for better printing
+      });
+
+      // Generate SVG QR code
+      const qrCodeSvgString = await QRCode.toString(mockUrl, {
+        type: 'svg',
+        width: 400,
+        margin: 2,
+        color: {
+          dark: '#000000',
+          light: '#FFFFFF'
+        },
+        errorCorrectionLevel: 'M'
       });
 
       setQrCode(qrCodeDataURL);
+      setQrCodeSvg(qrCodeSvgString);
       setBioId(uniqueId);
     } catch (error) {
       console.error('Error generating QR code:', error);
@@ -53,143 +57,66 @@ export default function Home() {
     }
   };
 
-  const downloadQRCode = () => {
+  const downloadQRCode = (format: 'png' | 'svg') => {
     const link = document.createElement('a');
-    link.download = `bio-qr-${bioId}.png`;
-    link.href = qrCode;
+    
+    if (format === 'png') {
+      link.download = `bio-qr-${bioId}.png`;
+      link.href = qrCode;
+    } else {
+      // Create SVG blob for download
+      const blob = new Blob([qrCodeSvg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      link.download = `bio-qr-${bioId}.svg`;
+      link.href = url;
+    }
+    
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    
+    if (format === 'svg') {
+      URL.revokeObjectURL(link.href);
+    }
   };
 
   const resetForm = () => {
     setBio('');
     setQrCode('');
+    setQrCodeSvg('');
     setBioId('');
   };
-
-  if (!isSignedIn) {
-    return (
-      <>
-        <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-          <div className="sm:mx-auto sm:w-full sm:max-w-md">
-            <h2 className="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">
-              MyQuickBio.me
-            </h2>
-            <p className="mt-2 text-center text-sm text-gray-600">
-              Sign in to create your personal bio and QR code
-            </p>
-          </div>
-
-          <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-            <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
-              <div className="space-y-6">
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                    Email address
-                  </label>
-                  <div className="mt-1">
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      defaultValue="demo@example.com"
-                      className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                    Password
-                  </label>
-                  <div className="mt-1">
-                    <input
-                      id="password"
-                      name="password"
-                      type="password"
-                      autoComplete="current-password"
-                      required
-                      defaultValue="password"
-                      className="block w-full appearance-none rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <button
-                    onClick={mockSignIn}
-                    className="flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
-                  >
-                    Sign in
-                  </button>
-                </div>
-
-                <div className="text-center">
-                  <span className="text-sm text-gray-500">
-                    Demo credentials are pre-filled
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <style jsx global>{`
-          * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-          }
-          
-          html {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-          }
-        `}</style>
-      </>
-    );
-  }
 
   return (
     <>
       <div className="min-h-screen bg-gray-50">
-        <nav className="bg-white shadow">
+        {/* Simple header */}
+        <div className="bg-white shadow">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex h-16 justify-between">
-              <div className="flex items-center">
-                <h1 className="text-xl font-semibold text-gray-900">MyQuickBio.me</h1>
-              </div>
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-700">Welcome back!</span>
-                <button
-                  onClick={mockSignOut}
-                  className="rounded-md bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                  Sign out
-                </button>
-              </div>
+            <div className="flex h-16 items-center justify-center">
+              <h1 className="text-2xl font-bold text-gray-900">MyQuickBio.me</h1>
             </div>
           </div>
-        </nav>
+        </div>
 
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8">
           <div className="bg-white shadow sm:rounded-lg">
             <div className="px-4 py-5 sm:p-6">
               {!qrCode ? (
                 <>
-                  <h3 className="text-lg font-medium leading-6 text-gray-900 mb-2">
-                    Create Your Bio
-                  </h3>
-                  <p className="text-sm text-gray-500 mb-6">
-                    Tell people about yourself and generate a QR code to share instantly
-                  </p>
+                  <div className="text-center mb-6">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                      Create Your Personal Bio & QR Code
+                    </h2>
+                    <p className="text-gray-600">
+                      Enter your bio below and get a QR code that others can scan to learn about you
+                    </p>
+                  </div>
                   
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     <div>
                       <label htmlFor="bio" className="block text-sm font-medium text-gray-700 mb-2">
-                        Your Bio
+                        Your Bio (500 characters max)
                       </label>
                       <textarea
                         id="bio"
@@ -197,20 +124,20 @@ export default function Home() {
                         rows={6}
                         value={bio}
                         onChange={(e) => setBio(e.target.value)}
-                        placeholder="Write a brief bio about yourself... (e.g., your profession, interests, what makes you unique)"
+                        placeholder="Tell people about yourself... Share your story, profession, interests, or anything you'd like others to know when they scan your QR code!"
                         maxLength={500}
-                        className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                        className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm resize-none"
                       />
                       <p className="mt-2 text-sm text-gray-500 text-right">
                         {bio.length}/500 characters
                       </p>
                     </div>
                     
-                    <div className="pt-4">
+                    <div className="flex justify-center pt-4">
                       <button
                         onClick={generateQRCode}
                         disabled={isGenerating || !bio.trim()}
-                        className="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+                        className="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
                       >
                         {isGenerating ? (
                           <>
@@ -218,10 +145,10 @@ export default function Home() {
                               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
-                            Generating...
+                            Generating Your QR Code...
                           </>
                         ) : (
-                          'Generate QR Code'
+                          'Generate'
                         )}
                       </button>
                     </div>
@@ -229,31 +156,45 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  <h3 className="text-lg font-medium leading-6 text-gray-900 mb-2">
-                    Your QR Code is Ready!
-                  </h3>
-                  <p className="text-sm text-gray-500 mb-6">
-                    Anyone can scan this QR code to read your bio instantly
-                  </p>
-                  
                   <div className="text-center mb-6">
+                    <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                      Your QR Code is Ready! 📱
+                    </h2>
+                    <p className="text-gray-600">
+                      Perfect for printing from your phone! Save and print on labels, business cards, or share digitally.
+                    </p>
+                  </div>
+                  
+                  <div className="text-center mb-8">
                     <img 
                       src={qrCode} 
                       alt="Your Bio QR Code" 
-                      className="mx-auto rounded-lg shadow-md max-w-xs"
+                      className="mx-auto rounded-lg shadow-lg"
+                      style={{ maxWidth: '300px', width: '100%' }}
                     />
                   </div>
                   
-                  <div className="flex space-x-3 mb-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <button
-                      onClick={downloadQRCode}
-                      className="flex-1 inline-flex justify-center items-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
+                      onClick={() => downloadQRCode('png')}
+                      className="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-3 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
                     >
-                      Download QR Code
+                      📱 Download PNG
+                      <span className="ml-2 text-xs opacity-75">(Best for phones)</span>
                     </button>
                     <button
+                      onClick={() => downloadQRCode('svg')}
+                      className="inline-flex items-center justify-center rounded-md border border-transparent bg-green-600 px-4 py-3 text-sm font-medium text-white shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200"
+                    >
+                      🖨️ Download SVG
+                      <span className="ml-2 text-xs opacity-75">(Best for labels)</span>
+                    </button>
+                  </div>
+
+                  <div className="text-center mb-6">
+                    <button
                       onClick={resetForm}
-                      className="flex-1 inline-flex justify-center items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
+                      className="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-6 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
                     >
                       Create Another Bio
                     </button>
@@ -266,9 +207,13 @@ export default function Home() {
                           <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                         </svg>
                       </div>
-                      <div className="ml-3 flex-1 md:flex md:justify-between">
+                      <div className="ml-3">
                         <p className="text-sm text-blue-700">
-                          Your bio URL: <code className="font-mono text-xs bg-blue-100 px-1 py-0.5 rounded">{window.location.origin}/bio/{bioId}</code>
+                          <strong>Share your bio:</strong> <br />
+                          <code className="font-mono text-xs bg-blue-100 px-2 py-1 rounded break-all">{window.location.origin}/bio/{bioId}</code>
+                        </p>
+                        <p className="text-xs text-blue-600 mt-2">
+                          📱 <strong>Mobile Printing Tip:</strong> PNG format works great for printing directly from your phone!
                         </p>
                       </div>
                     </div>
