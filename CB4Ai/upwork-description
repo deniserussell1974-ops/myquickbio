@@ -1,0 +1,79 @@
+Description
+Description:
+I’m looking for a developer to build a simple MVP website that allows users to:
+
+Create a short personal bio (text only, entered via mobile or desktop).
+
+Automatically generate a unique QR code linked to their bio page.
+
+Download or export the QR code (PNG or SVG) for label printing.
+
+Core Features:
+
+User flow:
+
+User visits site → enters bio → clicks “Generate.”
+
+System creates a unique page with their bio.
+
+QR code is generated that links directly to that page.
+
+User can download the QR code for printing.
+
+Mobile-friendly: Must be simple to use on a phone.
+
+Admin access: Basic dashboard to view/edit bios and manage users.
+
+Hosting/stack: Open to your recommendation (lean toward something fast, secure, and easy to hand off).
+
+Nice-to-Haves (not required for MVP):
+
+Option for users to edit/update their bio later.
+
+Email/password or Google login for saving bios.
+
+Analytics: track how often a QR code is scanned.
+
+Deliverables:
+
+Working MVP site (deployed).
+
+Source code and basic documentation.
+
+Instructions for how I can manage bios and QR codes without a developer.
+
+Requirements:
+
+Experience with QR code generation (JavaScript/Python libraries, etc.).
+
+Experience with mobile-friendly UI/UX.
+
+Ability to deliver a functional MVP quickly (1-2 weeks).
+
+Budget/Timeline:
+
+Please provide an estimate for timeline and budget for the MVP.
+
+I am looking for something lightweight and cost-effective, not over-engineered. less
+View original offer
+View original proposal
+View original job posting
+Summary
+Contract type
+Hourly
+Rate
+$20.00 /hr
+Rate increase
+None
+
+Weekly limit
+25 hrs/week
+Manual time
+Manual time allowed
+Start date
+Aug 22, 2025
+Recent activity
+Date
+Description
+Aug 22
+Abelino Chinchilla accepted Denise Russell's offer at $20.00 per hour
