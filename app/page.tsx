@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import QRCode from 'qrcode';
+import { createBio } from '../lib/amplify-client';
 
 export default function Home() {
   const [bio, setBio] = useState('');
@@ -19,8 +20,16 @@ export default function Home() {
     setIsGenerating(true);
 
     try {
-      const uniqueId = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-      localStorage.setItem(`bio_${uniqueId}`, bio);
+      // Create bio in backend
+      const result = await createBio(bio);
+      
+      if (!result.success) {
+        alert('Failed to save bio. Please try again.');
+        setIsGenerating(false);
+        return;
+      }
+      
+      const uniqueId = result.id;
       const mockUrl = `${window.location.origin}/bio/${uniqueId}`;
       
       // Generate PNG QR code (optimized for mobile printing)

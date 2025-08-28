@@ -95,8 +95,8 @@ if __name__ == '__main__':
     print("  DELETE /api/admin/bios/:id - Delete bio (auth: Bearer admin123)")
     print("  GET    /health             - Health check")
     print("\n" + "-"*60)
-    print("Server running on: http://localhost:5000")
+    print("Server running on: http://localhost:5001")
     print("Press Ctrl+C to stop")
     print("-"*60 + "\n")
     
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)

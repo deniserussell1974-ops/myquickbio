@@ -8,7 +8,7 @@ import requests
 import json
 import time
 
-API_BASE = "http://localhost:5000"
+API_BASE = "http://localhost:5001"
 
 def test_api():
     print("\n" + "="*60)

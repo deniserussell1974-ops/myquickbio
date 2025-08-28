@@ -3,34 +3,51 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { getBio } from '../../../lib/amplify-client';
 
 export default function BioPage() {
   const params = useParams();
   const [bio, setBio] = useState('');
   const [loading, setLoading] = useState(true);
+  const [scanCount, setScanCount] = useState(0);
 
   useEffect(() => {
     const bioId = params.id as string;
     
-    // Mock data - in production this would come from a database
+    // Mock data for demo pages
     const mockBios: Record<string, string> = {
       'demo123': "Hi! I'm Sarah, a graphic designer passionate about creating beautiful, functional designs. I love working with small businesses to bring their brand visions to life. When I'm not designing, you can find me hiking local trails or experimenting with new coffee brewing methods.",
       'sample456': "Hello! I'm Mike, a software developer specializing in web applications. I've been coding for over 8 years and love building tools that make people's lives easier. In my spare time, I contribute to open source projects and teach coding workshops for beginners.",
     };
     
-    // Check localStorage first (for newly created bios)
-    const localBio = localStorage.getItem(`bio_${bioId}`);
-    
-    setTimeout(() => {
-      if (localBio) {
-        setBio(localBio);
-      } else if (mockBios[bioId]) {
-        setBio(mockBios[bioId]);
-      } else {
+    // Fetch bio from backend
+    const fetchBio = async () => {
+      try {
+        // Check if it's a demo bio first
+        if (mockBios[bioId]) {
+          setBio(mockBios[bioId]);
+          setLoading(false);
+          return;
+        }
+        
+        // Get bio from backend
+        const result = await getBio(bioId);
+        
+        if (result.success && result.bio) {
+          setBio(result.bio);
+          setScanCount(result.scanCount || 0);
+        } else {
+          setBio('');
+        }
+      } catch (error) {
+        console.error('Error fetching bio:', error);
         setBio('');
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
-    }, 500); // Simulate loading
+    };
+    
+    fetchBio();
   }, [params.id]);
 
   if (loading) {
