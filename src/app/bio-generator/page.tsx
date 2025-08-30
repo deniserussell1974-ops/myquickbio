@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Grid,
   Card,
   CardContent,
   Typography,
@@ -140,70 +139,68 @@ export default function BioGenerator() {
             </Typography>
             <Divider sx={{ mb: 3 }} />
 
-            <Grid container spacing={4}>
+            <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 4 }}>
               {/* QR Code */}
-              <Grid item xs={12} md={6}>
-                <Box sx={{ textAlign: "center" }}>
-                  <Typography variant="h6" gutterBottom>
-                    QR Code
+              <Box sx={{ flex: 1, textAlign: "center" }}>
+                <Typography variant="h6" gutterBottom>
+                  QR Code
+                </Typography>
+                <Box
+                  component="img"
+                  src="/images/qr-code.svg"
+                  alt="QR Code"
+                  sx={{
+                    width: "100%",
+                    maxWidth: 280,
+                    height: "auto",
+                    p: 2,
+                    bgcolor: "white",
+                    border: "2px solid",
+                    borderColor: "grey.300",
+                    borderRadius: 2,
+                    mb: 2,
+                  }}
+                />
+                
+                <Button
+                  variant="contained"
+                  fullWidth
+                  onClick={() => window.open(`/bio/${bioId}`, '_blank')}
+                  size="large"
+                  sx={{ 
+                    py: 2,
+                    fontSize: '1.1rem',
+                    fontWeight: 'bold',
+                    bgcolor: 'primary.main',
+                    '&:hover': {
+                      bgcolor: 'primary.dark'
+                    }
+                  }}
+                >
+                  📱 TAP TO SEE QR SCAN
+                  <br />
+                  <Typography variant="caption" sx={{ fontSize: '0.8rem', opacity: 0.9 }}>
+                    (Simulates what others see)
                   </Typography>
-                  <Box
-                    component="img"
-                    src="/images/qr-code.svg"
-                    alt="QR Code"
-                    sx={{
-                      width: "100%",
-                      maxWidth: 280,
-                      height: "auto",
-                      p: 2,
-                      bgcolor: "white",
-                      border: "2px solid",
-                      borderColor: "grey.300",
-                      borderRadius: 2,
-                      mb: 2,
-                    }}
-                  />
-                  
-                  <Button
-                    variant="contained"
-                    fullWidth
-                    onClick={() => window.open(`/bio/${bioId}`, '_blank')}
-                    size="large"
-                    sx={{ 
-                      py: 2,
-                      fontSize: '1.1rem',
-                      fontWeight: 'bold',
-                      bgcolor: 'primary.main',
-                      '&:hover': {
-                        bgcolor: 'primary.dark'
-                      }
-                    }}
-                  >
-                    📱 TAP TO SEE QR SCAN
-                    <br />
-                    <Typography variant="caption" sx={{ fontSize: '0.8rem', opacity: 0.9 }}>
-                      (Simulates what others see)
-                    </Typography>
-                  </Button>
+                </Button>
 
-                  <Box sx={{ mt: 2 }}>
-                    <Chip
-                      label="Ready for printing"
-                      size="small"
-                      color="success"
-                      sx={{ mr: 1 }}
-                    />
-                    <Chip
-                      label="High quality"
-                      size="small"
-                      color="info"
-                    />
-                  </Box>
+                <Box sx={{ mt: 2 }}>
+                  <Chip
+                    label="Ready for printing"
+                    size="small"
+                    color="success"
+                    sx={{ mr: 1 }}
+                  />
+                  <Chip
+                    label="High quality"
+                    size="small"
+                    color="info"
+                  />
                 </Box>
-              </Grid>
+              </Box>
 
               {/* Bio Preview & Link */}
-              <Grid item xs={12} md={6}>
+              <Box sx={{ flex: 1 }}>
                 <Typography variant="h6" gutterBottom>
                   Bio Preview
                 </Typography>
@@ -255,8 +252,8 @@ export default function BioGenerator() {
                     Create Another Bio
                   </Button>
                 </Box>
-              </Grid>
-            </Grid>
+              </Box>
+            </Box>
           </CardContent>
         </Card>
       )}
