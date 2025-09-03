@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -20,31 +20,78 @@ import RefreshIcon from "@mui/icons-material/Refresh";
 import QrCode2Icon from "@mui/icons-material/QrCode2";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { dataClient } from "@/providers/AmplifyProvider";
+import QRCode from "qrcode";
 
 export default function BioGenerator() {
   const [activeStep, setActiveStep] = useState(0);
+  const [bioName, setBioName] = useState("");
   const [bioText, setBioText] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [showQR, setShowQR] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [bioId] = useState("demo-" + Math.random().toString(36).substr(2, 9));
+  const [bioId] = useState("bio-" + Math.random().toString(36).substr(2, 9));
+  const [error, setError] = useState("");
+  const [qrCodeDataUrl, setQrCodeDataUrl] = useState("");
 
-  const handleGenerateQR = () => {
-    if (!bioText.trim()) {
+  const handleGenerateQR = async () => {
+    if (!bioName.trim() || !bioText.trim()) {
+      setError("Please enter both your name and bio");
       return;
     }
 
     setIsGenerating(true);
     setActiveStep(1);
+    setError("");
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      console.log('💾 Saving bio to database...');
+      
+      // Save to Amplify API
+      const { data: savedBio, errors } = await dataClient.models.Bio.create({
+        bioId: bioId,
+        name: bioName,
+        content: bioText,
+        viewCount: 0
+      });
+      
+      if (errors) {
+        console.error('❌ Failed to save bio:', errors);
+        setError("Failed to save bio. Please try again.");
+        setIsGenerating(false);
+        return;
+      }
+      
+      console.log('✅ Bio saved successfully:', savedBio);
+      
+      // Generate QR code with the bio URL
+      const bioUrl = `${window.location.origin}/bio/${bioId}`;
+      try {
+        const qrDataUrl = await QRCode.toDataURL(bioUrl, {
+          width: 400,
+          margin: 2,
+          color: {
+            dark: '#000000',
+            light: '#FFFFFF'
+          }
+        });
+        setQrCodeDataUrl(qrDataUrl);
+        console.log('🎯 QR code generated for URL:', bioUrl);
+      } catch (qrError) {
+        console.error('Failed to generate QR code:', qrError);
+      }
+      
+      // Also save to localStorage for backwards compatibility
+      localStorage.setItem(`bio-${bioId}`, bioText);
+      
       setIsGenerating(false);
       setShowQR(true);
       setActiveStep(2);
-      // Mock "save" to localStorage for demo persistence
-      localStorage.setItem(`bio-${bioId}`, bioText);
-    }, 1500);
+    } catch (error) {
+      console.error('❌ Error saving bio:', error);
+      setError("Failed to save bio. Please try again.");
+      setIsGenerating(false);
+    }
   };
 
   const handleCopyLink = () => {
@@ -55,14 +102,21 @@ export default function BioGenerator() {
   };
 
   const handleReset = () => {
+    setBioName("");
     setBioText("");
     setShowQR(false);
     setActiveStep(0);
+    setError("");
+    setQrCodeDataUrl("");
   };
 
-  const handleDownload = (format: string) => {
-    // Mock download - in real app would generate actual file
-    alert(`Downloading QR code as ${format.toUpperCase()}...`);
+  const handleDownload = () => {
+    if (qrCodeDataUrl) {
+      const link = document.createElement('a');
+      link.download = `qr-${bioId}.png`;
+      link.href = qrCodeDataUrl;
+      link.click();
+    }
   };
 
   return (
@@ -83,14 +137,31 @@ export default function BioGenerator() {
         <Card sx={{ overflow: "visible" }}>
           <CardContent sx={{ p: 4 }}>
             <Typography variant="h5" gutterBottom sx={{ mb: 1 }}>
-              Step 1 of 3: Enter Your Bio
+              Step 1 of 3: Enter Your Information
             </Typography>
             <Divider sx={{ mb: 3 }} />
+
+            {error && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {error}
+              </Alert>
+            )}
+
+            <TextField
+              fullWidth
+              label="Your Name or Title"
+              variant="outlined"
+              placeholder="e.g., John Smith, Interior Designer, ABC Company"
+              value={bioName}
+              onChange={(e) => setBioName(e.target.value)}
+              sx={{ mb: 3 }}
+            />
 
             <TextField
               fullWidth
               multiline
-              rows={12}
+              rows={10}
+              label="Your Bio"
               variant="outlined"
               placeholder="Enter your professional bio here... Share your story, profession, interests, contact information, or anything you'd like others to know when they scan your QR code!"
               value={bioText}
@@ -113,11 +184,11 @@ export default function BioGenerator() {
                 variant="contained"
                 size="large"
                 onClick={handleGenerateQR}
-                disabled={!bioText.trim() || isGenerating}
+                disabled={!bioName.trim() || !bioText.trim() || isGenerating}
                 endIcon={<ArrowForwardIcon />}
                 sx={{ px: 4, py: 1.5 }}
               >
-                {isGenerating ? "Generating..." : "Generate QR Code"}
+                {isGenerating ? "Saving..." : "Generate QR Code"}
               </Button>
             </Box>
 
@@ -145,22 +216,37 @@ export default function BioGenerator() {
                 <Typography variant="h6" gutterBottom>
                   QR Code
                 </Typography>
-                <Box
-                  component="img"
-                  src="/images/qr-code.svg"
-                  alt="QR Code"
-                  sx={{
-                    width: "100%",
-                    maxWidth: 280,
-                    height: "auto",
-                    p: 2,
-                    bgcolor: "white",
-                    border: "2px solid",
-                    borderColor: "grey.300",
+                {qrCodeDataUrl ? (
+                  <Box
+                    component="img"
+                    src={qrCodeDataUrl}
+                    alt="QR Code for your bio"
+                    sx={{
+                      width: "100%",
+                      maxWidth: 280,
+                      height: "auto",
+                      p: 2,
+                      bgcolor: "white",
+                      border: "2px solid",
+                      borderColor: "grey.300",
+                      borderRadius: 2,
+                      mb: 2,
+                    }}
+                  />
+                ) : (
+                  <Box sx={{ 
+                    width: 280, 
+                    height: 280, 
+                    display: "flex", 
+                    alignItems: "center", 
+                    justifyContent: "center",
+                    bgcolor: "grey.100",
                     borderRadius: 2,
-                    mb: 2,
-                  }}
-                />
+                    mb: 2
+                  }}>
+                    <CircularProgress />
+                  </Box>
+                )}
                 
                 <Button
                   variant="contained"
@@ -185,6 +271,15 @@ export default function BioGenerator() {
                 </Button>
 
                 <Box sx={{ mt: 2 }}>
+                  <Button
+                    variant="outlined"
+                    fullWidth
+                    startIcon={<DownloadIcon />}
+                    onClick={handleDownload}
+                    sx={{ mb: 2 }}
+                  >
+                    Download QR Code
+                  </Button>
                   <Chip
                     label="Ready for printing"
                     size="small"
@@ -192,7 +287,7 @@ export default function BioGenerator() {
                     sx={{ mr: 1 }}
                   />
                   <Chip
-                    label="High quality"
+                    label="High quality PNG"
                     size="small"
                     color="info"
                   />
@@ -212,6 +307,9 @@ export default function BioGenerator() {
                   maxHeight: 200,
                   overflow: "auto"
                 }}>
+                  <Typography variant="h6" gutterBottom color="primary">
+                    {bioName}
+                  </Typography>
                   <Typography variant="body1" sx={{ whiteSpace: "pre-wrap" }}>
                     {bioText}
                   </Typography>

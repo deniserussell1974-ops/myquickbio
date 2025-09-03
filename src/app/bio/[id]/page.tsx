@@ -19,6 +19,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import ShareIcon from "@mui/icons-material/Share";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { dataClient } from "@/providers/AmplifyProvider";
 
 // Mock data for demo
 const mockBios: Record<string, any> = {
@@ -52,29 +53,76 @@ export default function BioDisplay() {
   const [bioData, setBioData] = useState<any>(null);
 
   useEffect(() => {
-    // Simulate loading
-    setTimeout(() => {
-      // Check localStorage first (for newly created bios)
-      const localBio = localStorage.getItem(`bio-${bioId}`);
-      
-      if (localBio) {
-        setBioData({
-          name: "Denise",
-          bio: localBio,
-          avatar: "/images/users/user43.jpg",
-          scanCount: 1,
-          createdAt: new Date().toISOString().split('T')[0],
+    const fetchBio = async () => {
+      try {
+        console.log('🔍 Fetching bio with ID:', bioId);
+        
+        // Fetch from Amplify API
+        const { data: bio, errors } = await dataClient.models.Bio.get({ 
+          bioId: bioId 
         });
-      } else if (mockBios[bioId]) {
-        // Use mock data
-        setBioData(mockBios[bioId]);
-      } else {
-        // Bio not found
-        setBioData(null);
+        
+        if (errors) {
+          console.error('❌ GraphQL errors:', errors);
+          setBioData(null);
+          setLoading(false);
+          return;
+        }
+        
+        if (bio) {
+          console.log('✅ Bio found:', bio);
+          
+          // Increment view count
+          try {
+            await dataClient.models.Bio.update({
+              bioId: bioId,
+              viewCount: (bio.viewCount || 0) + 1
+            });
+          } catch (err) {
+            console.error('Failed to update view count:', err);
+          }
+          
+          setBioData({
+            name: bio.name,
+            bio: bio.content,
+            avatar: "/images/users/user43.jpg", // Default avatar for now
+            scanCount: bio.viewCount || 0,
+            createdAt: bio.createdAt ? new Date(bio.createdAt).toLocaleDateString() : new Date().toLocaleDateString(),
+          });
+        } else {
+          // Check localStorage as fallback (for backwards compatibility)
+          const localBio = localStorage.getItem(`bio-${bioId}`);
+          
+          if (localBio) {
+            setBioData({
+              name: "Denise",
+              bio: localBio,
+              avatar: "/images/users/user43.jpg",
+              scanCount: 1,
+              createdAt: new Date().toISOString().split('T')[0],
+            });
+          } else if (mockBios[bioId]) {
+            // Use mock data as final fallback
+            setBioData(mockBios[bioId]);
+          } else {
+            setBioData(null);
+          }
+        }
+      } catch (error) {
+        console.error('❌ Error fetching bio:', error);
+        
+        // Fallback to mock data if API fails
+        if (mockBios[bioId]) {
+          setBioData(mockBios[bioId]);
+        } else {
+          setBioData(null);
+        }
+      } finally {
+        setLoading(false);
       }
-      
-      setLoading(false);
-    }, 1000);
+    };
+    
+    fetchBio();
   }, [bioId]);
 
   const handleShare = () => {
