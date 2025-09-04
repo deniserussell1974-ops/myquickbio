@@ -1,10 +1,10 @@
 'use client';
 
-import { Inter } from 'next/font/google';
+import { Quicksand } from 'next/font/google';
 import { createTheme, PaletteOptions } from '@mui/material/styles';
 
-const inter = Inter({
-  weight: ['100', '200', '300', '400', '500', '700', '800', '900',],
+const quicksand = Quicksand({
+  weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin'],
   display: 'swap',
 });
@@ -26,6 +26,14 @@ interface CustomPaletteOptions extends PaletteOptions {
     600: string;
     700: string;
   };
+  mint: {
+    main: string;
+    light: string;
+  };
+  lavender: {
+    main: string;
+    light: string;
+  };
 }
 
 const theme = createTheme({
@@ -37,7 +45,7 @@ const theme = createTheme({
       primary: "#64748B"
     },
     primary: {
-      main: "#605DFF",
+      main: "#eecbff",
       50: "#ECF0FF",
       100: "#DDE4FF",
       400: "#757dff",
@@ -47,7 +55,7 @@ const theme = createTheme({
       800: "#3325ae",
     },
     secondary: {
-      main: "#3584FC",
+      main: "#d4ffea",
       100: "#DAEBFF",
       400: "#3584fc",
       500: "#3584fc",
@@ -108,10 +116,18 @@ const theme = createTheme({
       500: '#ad63f6',  
       600: '#9135e8',  
       700: '#7c24cc',  
+    },
+    mint: {
+      main: '#d4ffea',
+      light: '#e8fff4',
+    },
+    lavender: {
+      main: '#eecbff',
+      light: '#f7e8ff',
     }
   } as CustomPaletteOptions,
   typography: {
-    fontFamily: inter.style.fontFamily, 
+    fontFamily: quicksand.style.fontFamily, 
     fontSize: 12.3,
   },
 });

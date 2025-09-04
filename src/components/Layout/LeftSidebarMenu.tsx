@@ -1,51 +1,9 @@
-// File path: /styles/left-sidebar-menu.scss
-
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { styled } from "@mui/material/styles";
-import ArrowForwardIosSharpIcon from "@mui/icons-material/ArrowForwardIosSharp";
-import MuiAccordion, { AccordionProps } from "@mui/material/Accordion";
-import MuiAccordionSummary, {
-  AccordionSummaryProps,
-} from "@mui/material/AccordionSummary";
-import MuiAccordionDetails from "@mui/material/AccordionDetails";
 import { Box, Typography } from "@mui/material";
-
-const Accordion = styled((props: AccordionProps) => (
-  <MuiAccordion disableGutters elevation={0} square {...props} />
-))(({ theme }) => ({
-  border: `1px solid ${theme.palette.divider}`,
-  "&:not(:last-child)": {
-    borderBottom: 0,
-  },
-  "&::before": {
-    display: "none",
-  },
-}));
-
-const AccordionSummary = styled((props: AccordionSummaryProps) => (
-  <MuiAccordionSummary
-    expandIcon={<ArrowForwardIosSharpIcon sx={{ fontSize: "0.9rem" }} />}
-    {...props}
-  />
-))(({ theme }) => ({
-  backgroundColor: theme.palette.mode === "dark" ? "#3a4252" : "#f6f7f9",
-  flexDirection: "row-reverse",
-  "& .MuiAccordionSummary-expandIconWrapper.Mui-expanded": {
-    transform: "rotate(90deg)",
-  },
-  "& .MuiAccordionSummary-content": {
-    // marginLeft: theme.spacing(1),
-  },
-}));
-
-const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
-  padding: theme.spacing(2),
-  // borderTop: "1px solid rgba(0, 0, 0, .125)",
-}));
 
 interface LeftSidebarProps {
   toggleActive: () => void;
@@ -53,21 +11,15 @@ interface LeftSidebarProps {
 
 const LeftSidebarMenu: React.FC<LeftSidebarProps> = ({ toggleActive }) => {
   const pathname = usePathname();
-  const [expanded, setExpanded] = React.useState<string | false>("panel1");
-
-  const handleChange =
-    (panel: string) => (event: React.SyntheticEvent, newExpanded: boolean) => {
-      setExpanded(newExpanded ? panel : false);
-    };
 
   return (
     <>
       <Box className="leftSidebarDark hide-for-horizontal-nav">
         <Box className="left-sidebar-menu">
           <Box className="logo">
-            <Link href="/admin">
-              <Typography component={"span"} sx={{ fontSize: '1.5rem', mr: 1 }}>🎨</Typography>
-              <Typography component={"span"}>Chill Components</Typography>
+            <Link href="/">
+              <Typography component={"span"} sx={{ fontSize: '1.5rem', mr: 1 }}>🎯</Typography>
+              <Typography component={"span"}>MyQuickBio</Typography>
             </Link>
           </Box>
 
@@ -79,44 +31,78 @@ const LeftSidebarMenu: React.FC<LeftSidebarProps> = ({ toggleActive }) => {
 
           <Box className="sidebar-inner">
             <Box className="sidebar-menu">
-              {/* Bio Generator Section */}
               <Typography
                 className="sub-title"
                 sx={{
                   display: "block",
                   fontWeight: "500",
                   textTransform: "uppercase",
-                  mt: 2
+                  mt: 2,
+                  mb: 2
                 }}
               >
-                BIO GENERATOR
+                MAIN MENU
               </Typography>
 
-              <Link
-                href="/bio-generator"
-                className={`sidebar-menu-link ${
-                  pathname === "/bio-generator" ? "active" : ""
-                }`}
-              >
-                <i className="material-symbols-outlined">qr_code_2</i>
-                <Typography component={"span"} className="title">
-                  Create Bio
-                </Typography>
-              </Link>
+              {/* Home Menu Item */}
+              <Box className="sidebar-single-menu" sx={{ mb: 1 }}>
+                <Link
+                  href="/"
+                  className={`sidemenu-link ${pathname === "/" ? "active" : ""}`}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "12px 16px",
+                    textDecoration: "none",
+                    color: pathname === "/" ? "#605dff" : "inherit",
+                    backgroundColor: pathname === "/" ? "rgba(96, 93, 255, 0.1)" : "transparent",
+                    borderRadius: "8px",
+                    transition: "all 0.3s ease"
+                  }}
+                >
+                  <i 
+                    className="material-symbols-outlined" 
+                    style={{ marginRight: "12px", fontSize: "20px" }}
+                  >
+                    home
+                  </i>
+                  <Typography component="span" sx={{ fontWeight: pathname === "/" ? 600 : 400 }}>
+                    Home
+                  </Typography>
+                </Link>
+              </Box>
 
-              <Link
-                href="/bio-admin"
-                className={`sidebar-menu-link ${
-                  pathname === "/bio-admin" ? "active" : ""
-                }`}
-              >
-                <i className="material-symbols-outlined">admin_panel_settings</i>
-                <Typography component={"span"} className="title">
-                  Bio Admin
-                </Typography>
-              </Link>
+              {/* Bio Generator Menu Item */}
+              <Box className="sidebar-single-menu" sx={{ mb: 1 }}>
+                <Link
+                  href="/bio-generator"
+                  className={`sidemenu-link ${pathname === "/bio-generator" ? "active" : ""}`}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "12px 16px",
+                    textDecoration: "none",
+                    color: pathname === "/bio-generator" ? "#605dff" : "inherit",
+                    backgroundColor: pathname === "/bio-generator" ? "rgba(96, 93, 255, 0.1)" : "transparent",
+                    borderRadius: "8px",
+                    transition: "all 0.3s ease"
+                  }}
+                >
+                  <i 
+                    className="material-symbols-outlined" 
+                    style={{ marginRight: "12px", fontSize: "20px" }}
+                  >
+                    qr_code_2
+                  </i>
+                  <Typography component="span" sx={{ fontWeight: pathname === "/bio-generator" ? 600 : 400 }}>
+                    Create Bio
+                  </Typography>
+                </Link>
+              </Box>
 
 
+              {/* Future menu items will be added here by AI as features are built */}
+              
             </Box>
           </Box>
         </Box>

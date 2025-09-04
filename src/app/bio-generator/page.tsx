@@ -1,27 +1,34 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import * as React from "react";
+import { useState } from "react";
 import {
+  Box,
+  Typography,
   Card,
   CardContent,
-  Typography,
   TextField,
   Button,
-  Box,
   Alert,
   LinearProgress,
-  Chip,
-  IconButton,
   Divider,
+  Chip,
+  Container,
+  Stepper,
+  Step,
+  StepLabel,
+  Paper,
 } from "@mui/material";
+import QrCode2Icon from "@mui/icons-material/QrCode2";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DownloadIcon from "@mui/icons-material/Download";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import QrCode2Icon from "@mui/icons-material/QrCode2";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { dataClient } from "@/providers/AmplifyProvider";
+import PersonIcon from "@mui/icons-material/Person";
 import QRCode from "qrcode";
+
+const steps = ["Enter Details", "Generate QR", "Share & Download"];
 
 export default function BioGenerator() {
   const [activeStep, setActiveStep] = useState(0);
@@ -45,60 +52,54 @@ export default function BioGenerator() {
     setError("");
 
     try {
-      console.log('💾 Saving bio to database...');
-      
-      // Save to Amplify API
-      const { data: savedBio, errors } = await dataClient.models.Bio.create({
-        bioId: bioId,
+      // Save bio data to localStorage for demo
+      const bioData = {
+        bioId,
         name: bioName,
         content: bioText,
-        viewCount: 0
+        viewCount: 0,
+        createdAt: new Date().toISOString()
+      };
+      localStorage.setItem(`bio-${bioId}`, JSON.stringify(bioData));
+
+      // Generate real QR code
+      const bioUrl = `${window.location.origin}/bio/${bioId}`;
+      const qrDataUrl = await QRCode.toDataURL(bioUrl, {
+        width: 400,
+        margin: 2,
+        color: {
+          dark: '#1976d2',
+          light: '#ffffff'
+        }
       });
       
-      if (errors) {
-        console.error('❌ Failed to save bio:', errors);
-        setError("Failed to save bio. Please try again.");
+      setQrCodeDataUrl(qrDataUrl);
+      setTimeout(() => {
         setIsGenerating(false);
-        return;
-      }
-      
-      console.log('✅ Bio saved successfully:', savedBio);
-      
-      // Generate QR code with the bio URL
-      const bioUrl = `${window.location.origin}/bio/${bioId}`;
-      try {
-        const qrDataUrl = await QRCode.toDataURL(bioUrl, {
-          width: 400,
-          margin: 2,
-          color: {
-            dark: '#000000',
-            light: '#FFFFFF'
-          }
-        });
-        setQrCodeDataUrl(qrDataUrl);
-        console.log('🎯 QR code generated for URL:', bioUrl);
-      } catch (qrError) {
-        console.error('Failed to generate QR code:', qrError);
-      }
-      
-      // Also save to localStorage for backwards compatibility
-      localStorage.setItem(`bio-${bioId}`, bioText);
-      
-      setIsGenerating(false);
-      setShowQR(true);
-      setActiveStep(2);
+        setShowQR(true);
+        setActiveStep(2);
+      }, 1000);
     } catch (error) {
-      console.error('❌ Error saving bio:', error);
-      setError("Failed to save bio. Please try again.");
+      console.error('Error generating QR code:', error);
+      setError("Failed to generate QR code. Please try again.");
       setIsGenerating(false);
     }
   };
 
   const handleCopyLink = () => {
-    const mockUrl = `${window.location.origin}/bio/${bioId}`;
-    navigator.clipboard.writeText(mockUrl);
+    const bioUrl = `${window.location.origin}/bio/${bioId}`;
+    navigator.clipboard.writeText(bioUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownload = () => {
+    if (qrCodeDataUrl) {
+      const link = document.createElement("a");
+      link.download = `myquickbio-${bioName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.png`;
+      link.href = qrCodeDataUrl;
+      link.click();
+    }
   };
 
   const handleReset = () => {
@@ -110,264 +111,256 @@ export default function BioGenerator() {
     setQrCodeDataUrl("");
   };
 
-  const handleDownload = () => {
-    if (qrCodeDataUrl) {
-      const link = document.createElement('a');
-      link.download = `qr-${bioId}.png`;
-      link.href = qrCodeDataUrl;
-      link.click();
-    }
-  };
+  if (showQR) {
+    return (
+      <Container maxWidth="md" sx={{ py: { xs: 3, md: 6 } }}>
+        <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
+          <CheckCircleIcon sx={{ fontSize: { xs: 60, md: 80 }, color: "success.main", mb: 2 }} />
+          <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, color: 'success.main', fontSize: { xs: '1.8rem', md: '3.5rem' } }}>
+            Success!
+          </Typography>
+          <Typography variant="h5" color="text.secondary" sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}>
+            Your bio and QR code are ready to share
+          </Typography>
+        </Box>
 
-  return (
-    <Box sx={{ maxWidth: 800, mx: "auto", py: 4 }}>
-      {/* Main Header */}
-      <Box sx={{ textAlign: "center", mb: 4 }}>
-        <Typography variant="h3" gutterBottom sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2 }}>
-          <QrCode2Icon sx={{ fontSize: 48, color: "primary.main" }} />
-          Bio QR Code Generator
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Create your digital business card with QR
-        </Typography>
-      </Box>
-
-      {/* Single Main Card */}
-      {!showQR ? (
-        <Card sx={{ overflow: "visible" }}>
-          <CardContent sx={{ p: 4 }}>
-            <Typography variant="h5" gutterBottom sx={{ mb: 1 }}>
-              Step 1 of 3: Enter Your Information
+        <Stepper activeStep={activeStep} sx={{ mb: 6 }}>
+          {steps.map((label) => (
+            <Step key={label}>
+              <StepLabel>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+        
+        <Card elevation={0} sx={{ border: '2px solid', borderColor: 'success.light', borderRadius: 3 }}>
+          <CardContent sx={{ textAlign: "center", p: { xs: 3, md: 6 } }}>
+            <Typography variant="h4" sx={{ fontWeight: 600, mb: 1, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
+              {bioName}
             </Typography>
-            <Divider sx={{ mb: 3 }} />
-
-            {error && (
-              <Alert severity="error" sx={{ mb: 2 }}>
-                {error}
-              </Alert>
-            )}
-
-            <TextField
-              fullWidth
-              label="Your Name or Title"
-              variant="outlined"
-              placeholder="e.g., John Smith, Interior Designer, ABC Company"
-              value={bioName}
-              onChange={(e) => setBioName(e.target.value)}
-              sx={{ mb: 3 }}
-            />
-
-            <TextField
-              fullWidth
-              multiline
-              rows={10}
-              label="Your Bio"
-              variant="outlined"
-              placeholder="Enter your professional bio here... Share your story, profession, interests, contact information, or anything you'd like others to know when they scan your QR code!"
-              value={bioText}
-              onChange={(e) => setBioText(e.target.value.slice(0, 500))}
-              sx={{ 
-                mb: 3,
-                '& .MuiOutlinedInput-root': {
-                  fontSize: '1.1rem',
-                  lineHeight: 1.6,
-                }
-              }}
-            />
+            <Typography variant="body1" color="text.secondary" sx={{ mb: { xs: 3, md: 4 } }}>
+              Your digital business card is live!
+            </Typography>
             
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Typography variant="body2" color="text.secondary">
-                {bioText.length}/500 characters
-              </Typography>
-              
+            <Paper 
+              elevation={4}
+              sx={{ 
+                width: { xs: 250, md: 320 }, 
+                height: { xs: 250, md: 320 }, 
+                mx: "auto", 
+                my: { xs: 3, md: 4 },
+                p: { xs: 2, md: 3 },
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 3,
+                background: 'linear-gradient(45deg, #f3f4f6 0%, #ffffff 100%)'
+              }}
+            >
+              {qrCodeDataUrl ? (
+                <img 
+                  src={qrCodeDataUrl} 
+                  alt="QR Code" 
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                />
+              ) : (
+                <Typography color="text.secondary">
+                  QR Code Loading...
+                </Typography>
+              )}
+            </Paper>
+
+            <Box sx={{ display: "flex", gap: 2, justifyContent: "center", mb: 4, flexWrap: 'wrap' }}>
               <Button
                 variant="contained"
                 size="large"
-                onClick={handleGenerateQR}
-                disabled={!bioName.trim() || !bioText.trim() || isGenerating}
-                endIcon={<ArrowForwardIcon />}
-                sx={{ px: 4, py: 1.5 }}
+                startIcon={<DownloadIcon />}
+                onClick={handleDownload}
+                sx={{ px: 3 }}
               >
-                {isGenerating ? "Saving..." : "Generate QR Code"}
+                Download QR Code
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                startIcon={copied ? <CheckCircleIcon /> : <ContentCopyIcon />}
+                onClick={handleCopyLink}
+                color={copied ? "success" : "primary"}
+                sx={{ px: 3 }}
+              >
+                {copied ? "Link Copied!" : "Copy Bio Link"}
               </Button>
             </Box>
 
-            {isGenerating && (
-              <LinearProgress sx={{ mt: 3 }} />
-            )}
-          </CardContent>
-        </Card>
-      ) : (
-        /* Step 2: QR Code Result */
-        <Card sx={{ overflow: "visible" }}>
-          <CardContent sx={{ p: 4 }}>
-            <Alert severity="success" icon={<CheckCircleIcon />} sx={{ mb: 3 }}>
-              Success! Your bio has been saved and QR code generated.
-            </Alert>
+            <Divider sx={{ my: 4 }} />
 
-            <Typography variant="h5" gutterBottom sx={{ mb: 1 }}>
-              Step 2 of 3: Your QR Code
-            </Typography>
-            <Divider sx={{ mb: 3 }} />
-
-            <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 4 }}>
-              {/* QR Code */}
-              <Box sx={{ flex: 1, textAlign: "center" }}>
-                <Typography variant="h6" gutterBottom>
-                  QR Code
-                </Typography>
-                {qrCodeDataUrl ? (
-                  <Box
-                    component="img"
-                    src={qrCodeDataUrl}
-                    alt="QR Code for your bio"
-                    sx={{
-                      width: "100%",
-                      maxWidth: 280,
-                      height: "auto",
-                      p: 2,
-                      bgcolor: "white",
-                      border: "2px solid",
-                      borderColor: "grey.300",
-                      borderRadius: 2,
-                      mb: 2,
-                    }}
-                  />
-                ) : (
-                  <Box sx={{ 
-                    width: 280, 
-                    height: 280, 
-                    display: "flex", 
-                    alignItems: "center", 
-                    justifyContent: "center",
-                    bgcolor: "grey.100",
-                    borderRadius: 2,
-                    mb: 2
-                  }}>
-                    <CircularProgress />
-                  </Box>
-                )}
-                
-                <Button
-                  variant="contained"
-                  fullWidth
-                  onClick={() => window.open(`/bio/${bioId}`, '_blank')}
-                  size="large"
-                  sx={{ 
-                    py: 2,
-                    fontSize: '1.1rem',
-                    fontWeight: 'bold',
-                    bgcolor: 'primary.main',
-                    '&:hover': {
-                      bgcolor: 'primary.dark'
-                    }
-                  }}
-                >
-                  📱 TAP TO SEE QR SCAN
-                  <br />
-                  <Typography variant="caption" sx={{ fontSize: '0.8rem', opacity: 0.9 }}>
-                    (Simulates what others see)
-                  </Typography>
-                </Button>
-
-                <Box sx={{ mt: 2 }}>
-                  <Button
-                    variant="outlined"
-                    fullWidth
-                    startIcon={<DownloadIcon />}
-                    onClick={handleDownload}
-                    sx={{ mb: 2 }}
-                  >
-                    Download QR Code
-                  </Button>
-                  <Chip
-                    label="Ready for printing"
-                    size="small"
-                    color="success"
-                    sx={{ mr: 1 }}
-                  />
-                  <Chip
-                    label="High quality PNG"
-                    size="small"
-                    color="info"
-                  />
-                </Box>
-              </Box>
-
-              {/* Bio Preview & Link */}
-              <Box sx={{ flex: 1 }}>
-                <Typography variant="h6" gutterBottom>
-                  Bio Preview
-                </Typography>
-                <Box sx={{ 
-                  p: 2, 
-                  bgcolor: "grey.50", 
-                  borderRadius: 1, 
-                  mb: 3,
-                  maxHeight: 200,
-                  overflow: "auto"
-                }}>
-                  <Typography variant="h6" gutterBottom color="primary">
-                    {bioName}
-                  </Typography>
-                  <Typography variant="body1" sx={{ whiteSpace: "pre-wrap" }}>
-                    {bioText}
-                  </Typography>
-                </Box>
-
-                <Typography variant="h6" gutterBottom>
-                  Shareable Link
-                </Typography>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    value={`${window.location.origin}/bio/${bioId}`}
-                    InputProps={{
-                      readOnly: true,
-                      endAdornment: (
-                        <IconButton onClick={handleCopyLink} size="small">
-                          <ContentCopyIcon fontSize="small" />
-                        </IconButton>
-                      ),
-                    }}
-                  />
-                </Box>
-                {copied && (
-                  <Typography variant="caption" color="success.main">
-                    ✓ Link copied to clipboard!
-                  </Typography>
-                )}
-
-                <Box sx={{ mt: 4 }}>
-                  <Button
-                    variant="contained"
-                    fullWidth
-                    startIcon={<RefreshIcon />}
-                    onClick={handleReset}
-                    size="large"
-                  >
-                    Create Another Bio
-                  </Button>
-                </Box>
-              </Box>
+            <Box sx={{ p: 3, bgcolor: 'grey.50', borderRadius: 2, mb: 4 }}>
+              <Typography variant="body2" color="text.secondary" gutterBottom>
+                Your bio is now live at:
+              </Typography>
+              <Typography 
+                variant="body1" 
+                sx={{ 
+                  fontFamily: 'monospace',
+                  bgcolor: 'white',
+                  p: 1,
+                  borderRadius: 1,
+                  border: '1px solid',
+                  borderColor: 'divider'
+                }}
+              >
+                {`${window.location.origin}/bio/${bioId}`}
+              </Typography>
             </Box>
+
+            <Button
+              variant="outlined"
+              size="large"
+              startIcon={<RefreshIcon />}
+              onClick={handleReset}
+              fullWidth
+              sx={{ maxWidth: 300 }}
+            >
+              Create Another Bio
+            </Button>
           </CardContent>
         </Card>
-      )}
+      </Container>
+    );
+  }
 
-      {/* Bottom Tips - Always Visible */}
-      <Box sx={{ 
-        mt: 4, 
-        p: 3, 
-        bgcolor: "grey.50", 
-        borderRadius: 2,
-        textAlign: "center"
-      }}>
-        <Typography variant="body2" color="text.secondary">
-          💡 <strong>How it works:</strong> ① Write Bio → ② Get QR Code → ③ Share on business cards, stickers, or digitally
+  return (
+    <Container maxWidth="md" sx={{ py: { xs: 3, md: 6 } }}>
+      <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+        <QrCode2Icon sx={{ fontSize: { xs: 60, md: 80 }, color: "primary.main", mb: 2 }} />
+        <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, fontSize: { xs: '1.8rem', md: '3.5rem' } }}>
+          Create Your Bio
+        </Typography>
+        <Typography variant="h5" color="text.secondary" sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}>
+          Generate your digital business card in 60 seconds
         </Typography>
       </Box>
-    </Box>
+
+      <Stepper activeStep={activeStep} sx={{ mb: { xs: 4, md: 6 } }}>
+        {steps.map((label) => (
+          <Step key={label}>
+            <StepLabel>{label}</StepLabel>
+          </Step>
+        ))}
+      </Stepper>
+
+      <Card elevation={0} sx={{ border: '2px solid', borderColor: 'primary.light', borderRadius: 3 }}>
+        <CardContent sx={{ p: { xs: 3, md: 6 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: { xs: 3, md: 4 } }}>
+            <PersonIcon sx={{ fontSize: { xs: 24, md: 32 }, color: 'primary.main' }} />
+            <Typography variant="h4" sx={{ fontWeight: 600, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
+              Tell Us About Yourself
+            </Typography>
+          </Box>
+
+          {error && (
+            <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
+              {error}
+            </Alert>
+          )}
+
+          <TextField
+            fullWidth
+            label="Your Name or Business Title"
+            variant="outlined"
+            placeholder="e.g., Sarah Johnson, Interior Designer"
+            value={bioName}
+            onChange={(e) => setBioName(e.target.value)}
+            sx={{ 
+              mb: { xs: 3, md: 4 },
+              '& .MuiOutlinedInput-root': {
+                borderRadius: 2,
+                fontSize: { xs: '1rem', md: '1.1rem' }
+              }
+            }}
+          />
+
+          <TextField
+            fullWidth
+            multiline
+            rows={{ xs: 6, md: 8 }}
+            label="Your Bio (500 characters max)"
+            variant="outlined"
+            placeholder="Share your story, expertise, contact information, or what makes you unique. This will be displayed when people scan your QR code!"
+            value={bioText}
+            onChange={(e) => setBioText(e.target.value.slice(0, 500))}
+            sx={{ 
+              mb: 2,
+              '& .MuiOutlinedInput-root': {
+                borderRadius: 2,
+                fontSize: '1.1rem',
+                lineHeight: 1.6
+              }
+            }}
+          />
+
+          <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 4 }}>
+            <Typography 
+              variant="body2" 
+              color={bioText.length > 450 ? "error" : "text.secondary"}
+              sx={{ fontWeight: bioText.length > 450 ? 600 : 400 }}
+            >
+              {bioText.length}/500 characters
+            </Typography>
+            {bioText.length > 400 && (
+              <Chip 
+                label={`${500 - bioText.length} left`} 
+                size="small" 
+                color={bioText.length > 450 ? "error" : "warning"}
+                variant="outlined"
+              />
+            )}
+          </Box>
+
+          <Box sx={{ textAlign: 'center' }}>
+            <Button
+              variant="contained"
+              size="large"
+              onClick={handleGenerateQR}
+              disabled={!bioName.trim() || !bioText.trim() || isGenerating}
+              endIcon={<QrCode2Icon />}
+              sx={{ 
+                px: { xs: 4, md: 6 }, 
+                py: { xs: 1.5, md: 2 }, 
+                fontSize: { xs: '1rem', md: '1.2rem' },
+                borderRadius: 2,
+                boxShadow: 3,
+                '&:hover': {
+                  boxShadow: 6
+                }
+              }}
+            >
+              {isGenerating ? "Creating Your QR Code..." : "Generate QR Code"}
+            </Button>
+          </Box>
+
+          {isGenerating && (
+            <Box sx={{ mt: 4 }}>
+              <LinearProgress 
+                sx={{ 
+                  borderRadius: 1,
+                  height: 8,
+                  bgcolor: 'grey.200',
+                  '& .MuiLinearProgress-bar': {
+                    borderRadius: 1
+                  }
+                }} 
+              />
+              <Typography 
+                variant="body2" 
+                color="text.secondary" 
+                sx={{ textAlign: 'center', mt: 2 }}
+              >
+                Saving your bio and generating QR code...
+              </Typography>
+            </Box>
+          )}
+        </CardContent>
+      </Card>
+    </Container>
   );
 }

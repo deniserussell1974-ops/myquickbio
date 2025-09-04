@@ -24,7 +24,6 @@ const LayoutProvider: React.FC<LayoutProviderProps> = ({ children }) => {
     "/authentication/sign-in/",
     "/authentication/sign-up",
     "/authentication/sign-up/",
-    "/",
   ].includes(pathname);
 
   return (

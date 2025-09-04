@@ -27,7 +27,16 @@ interface ProfileProps {}
 
 const Profile: React.FC<ProfileProps> = () => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [mockUser, setMockUser] = React.useState<any>(null);
   const open = Boolean(anchorEl);
+
+  React.useEffect(() => {
+    // Get mock user from localStorage
+    const user = localStorage.getItem("mockUser");
+    if (user) {
+      setMockUser(JSON.parse(user));
+    }
+  }, []);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -35,6 +44,13 @@ const Profile: React.FC<ProfileProps> = () => {
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleLogout = () => {
+    // Clear mock auth from localStorage
+    localStorage.removeItem("mockUser");
+    localStorage.removeItem("isAuthenticated");
+    window.location.href = "/authentication/sign-in";
   };
 
   return (
@@ -49,15 +65,16 @@ const Profile: React.FC<ProfileProps> = () => {
           aria-expanded={open ? "true" : undefined}
         >
           <Avatar
-            src="/images/users/user43.jpg"
-            alt="Denise"
             sx={{
               width: { xs: "35px", sm: "42px" },
               height: { xs: "35px", sm: "42px" },
               border: "2px solid #C2CDFF",
+              bgcolor: "#605dff",
             }}
             className="mr-8"
-          />
+          >
+            {mockUser?.avatar || "U"}
+          </Avatar>
           <Typography
             variant="h3"
             sx={{
@@ -67,7 +84,7 @@ const Profile: React.FC<ProfileProps> = () => {
             }}
             className="text-black"
           >
-            Denise
+            {mockUser?.name || "User"}
           </Typography>
           <KeyboardArrowDownIcon sx={{ fontSize: "15px" }} />
         </IconButton>
@@ -112,7 +129,7 @@ const Profile: React.FC<ProfileProps> = () => {
       >
         <MenuItem sx={{ padding: "10px 20px" }}>
           <Avatar
-            src="/images/users/user43.jpg"
+            src="/images/admin.png"
             sx={{
               width: 31,
               height: 31,
@@ -130,10 +147,10 @@ const Profile: React.FC<ProfileProps> = () => {
               }}
               className="text-black"
             >
-              Denise Johnson
+              Olivia Jhon
             </Typography>
 
-            <Typography sx={{ fontSize: "12px" }}>Interior Designer</Typography>
+            <Typography sx={{ fontSize: "12px" }}>Marketing Manager</Typography>
           </Box>
         </MenuItem>
 
@@ -141,7 +158,7 @@ const Profile: React.FC<ProfileProps> = () => {
 
         <MenuItem sx={{ padding: "8px 20px" }}>
           <Link
-            href="/authentication/logout/"
+            href="/my-profile/"
             className="text-black"
             style={{
               display: "flex",
@@ -149,11 +166,138 @@ const Profile: React.FC<ProfileProps> = () => {
             }}
           >
             <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <AccountCircleIcon
+                sx={{ fontSize: "20px" }}
+                className="text-black"
+              />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>My Profile</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/apps/chat/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <ChatIcon sx={{ fontSize: "20px" }} className="text-black" />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>Messages</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/apps/to-do-list/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <ListIcon sx={{ fontSize: "20px" }} className="text-black" />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>My Task</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/ecommerce/checkout/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <CreditCardIcon
+                sx={{ fontSize: "20px" }}
+                className="text-black"
+              />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>Billing</span>
+          </Link>
+        </MenuItem>
+
+        <Divider sx={{ borderColor: "#F6F7F9" }} />
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/settings/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <SettingsIcon sx={{ fontSize: "20px" }} className="text-black" />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>Settings</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/faq/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <SupportIcon sx={{ fontSize: "20px" }} className="text-black" />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>Support</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }}>
+          <Link
+            href="/authentication/lock-screen/"
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
+              <LockOpenIcon sx={{ fontSize: "20px" }} className="text-black" />
+            </ListItemIcon>
+
+            <span style={{ fontSize: "13px" }}>Lock Screen</span>
+          </Link>
+        </MenuItem>
+
+        <MenuItem sx={{ padding: "8px 20px" }} onClick={handleLogout}>
+          <Box
+            className="text-black"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+          >
+            <ListItemIcon sx={{ mr: "-10px", mt: "-3px" }}>
               <Logout sx={{ fontSize: "20px" }} className="text-black" />
             </ListItemIcon>
 
             <span style={{ fontSize: "13px" }}>Logout</span>
-          </Link>
+          </Box>
         </MenuItem>
       </Menu>
     </>

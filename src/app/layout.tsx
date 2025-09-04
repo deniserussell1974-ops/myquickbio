@@ -25,11 +25,10 @@ import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import theme from "@/theme";
 import LayoutProvider from "@/providers/LayoutProvider";
-import AmplifyProvider from "@/providers/AmplifyProvider";
 
 export const metadata = {
-  title: "Denise App",
-  description: "Create your digital business card with QR codes for networking",
+  title: "Chill Components - AI-Powered Component Library",
+  description: "A comprehensive React component library built with Material-UI and AWS Amplify",
 };
 
 export default function RootLayout(props: { children: React.ReactNode }) {
@@ -47,9 +46,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
             {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
             <CssBaseline />
 
-            <AmplifyProvider>
-              <LayoutProvider>{props.children}</LayoutProvider>
-            </AmplifyProvider>
+            <LayoutProvider>{props.children}</LayoutProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
