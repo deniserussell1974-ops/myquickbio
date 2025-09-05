@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Box,
   Typography,
@@ -27,8 +27,30 @@ import RefreshIcon from "@mui/icons-material/Refresh";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PersonIcon from "@mui/icons-material/Person";
 import QRCode from "qrcode";
+import { Amplify } from "aws-amplify";
+import { generateClient } from "aws-amplify/data";
+import type { Schema } from "@/amplify/data/resource";
+import outputs from "../../../amplify_outputs.json";
+
+// Configure Amplify
+Amplify.configure(outputs);
+
+// Create data client
+const client = generateClient<Schema>({
+  authMode: "apiKey"
+});
 
 const steps = ["Enter Details", "Generate QR", "Share & Download"];
+
+// Function to generate a unique slug
+function generateSlug(name: string): string {
+  const baseSlug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const randomSuffix = Math.random().toString(36).substr(2, 6);
+  return `${baseSlug}-${randomSuffix}`;
+}
 
 export default function BioGenerator() {
   const [activeStep, setActiveStep] = useState(0);
@@ -37,7 +59,7 @@ export default function BioGenerator() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [showQR, setShowQR] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [bioId] = useState("bio-" + Math.random().toString(36).substr(2, 9));
+  const [bioSlug, setBioSlug] = useState("");
   const [error, setError] = useState("");
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState("");
 
@@ -52,18 +74,33 @@ export default function BioGenerator() {
     setError("");
 
     try {
-      // Save bio data to localStorage for demo
-      const bioData = {
-        bioId,
+      // Generate unique slug
+      const slug = generateSlug(bioName);
+      
+      // Save bio to DynamoDB via Amplify Data
+      const { data, errors } = await client.models.Bio.create({
+        slug: slug,
         name: bioName,
-        content: bioText,
-        viewCount: 0,
-        createdAt: new Date().toISOString()
-      };
-      localStorage.setItem(`bio-${bioId}`, JSON.stringify(bioData));
+        bio: bioText,
+      });
+
+      if (errors) {
+        console.error('GraphQL errors:', errors);
+        setError("Failed to save bio. Please try again.");
+        setIsGenerating(false);
+        return;
+      }
+
+      if (!data) {
+        setError("Failed to save bio. Please try again.");
+        setIsGenerating(false);
+        return;
+      }
+
+      setBioSlug(data.slug);
 
       // Generate real QR code
-      const bioUrl = `${window.location.origin}/bio/${bioId}`;
+      const bioUrl = `${window.location.origin}/bio/${data.slug}`;
       const qrDataUrl = await QRCode.toDataURL(bioUrl, {
         width: 400,
         margin: 2,
@@ -87,7 +124,7 @@ export default function BioGenerator() {
   };
 
   const handleCopyLink = () => {
-    const bioUrl = `${window.location.origin}/bio/${bioId}`;
+    const bioUrl = `${window.location.origin}/bio/${bioSlug}`;
     navigator.clipboard.writeText(bioUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -109,6 +146,7 @@ export default function BioGenerator() {
     setActiveStep(0);
     setError("");
     setQrCodeDataUrl("");
+    setBioSlug("");
   };
 
   if (showQR) {
@@ -208,7 +246,7 @@ export default function BioGenerator() {
                   borderColor: 'divider'
                 }}
               >
-                {`${window.location.origin}/bio/${bioId}`}
+                {`${window.location.origin}/bio/${bioSlug}`}
               </Typography>
             </Box>
 
