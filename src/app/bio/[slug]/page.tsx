@@ -20,7 +20,7 @@ import QrCode2Icon from "@mui/icons-material/QrCode2";
 import Link from "next/link";
 import { Amplify } from "aws-amplify";
 import { generateClient } from "aws-amplify/data";
-import type { Schema } from "@/amplify/data/resource";
+import type { Schema } from "../../../../amplify/data/resource";
 import outputs from "../../../../amplify_outputs.json";
 import { useParams } from "next/navigation";
 
@@ -86,111 +86,159 @@ export default function BioPage() {
 
   if (error || !bio) {
     return (
-      <Container maxWidth="sm" sx={{ py: 8 }}>
-        <Alert severity="error" sx={{ mb: 3 }}>
-          {error || "Bio not found"}
-        </Alert>
-        <Box sx={{ textAlign: 'center' }}>
-          <Typography variant="h5" gutterBottom>
-            This bio doesn't exist
-          </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            The bio you're looking for might have been removed or the link is incorrect.
-          </Typography>
-          <Button
-            component={Link}
-            href="/bio-generator"
-            variant="contained"
-            startIcon={<QrCode2Icon />}
-            size="large"
-          >
-            Create Your Own Bio
-          </Button>
-        </Box>
-      </Container>
+      <Box sx={{ bgcolor: '#fafbfc', minHeight: '100vh', py: { xs: 4, md: 8 } }}>
+        <Container maxWidth="sm">
+          <Box sx={{ 
+            textAlign: 'center',
+            bgcolor: 'white',
+            borderRadius: '24px',
+            p: { xs: 4, md: 6 },
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
+          }}>
+            <Typography variant="h1" sx={{ fontSize: '4rem', mb: 2 }}>
+              404 😅
+            </Typography>
+            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2, color: '#2d1b45' }}>
+              Oops! Bio not found
+            </Typography>
+            <Typography variant="body1" sx={{ mb: 4, color: '#6b5a80', fontSize: '1.1rem' }}>
+              This link might be broken or the bio was deleted. No worries though!
+            </Typography>
+            <Button
+              component={Link}
+              href="/bio-generator"
+              variant="contained"
+              startIcon={<QrCode2Icon />}
+              size="large"
+              sx={{
+                bgcolor: '#eecbff',
+                color: '#2d1b45',
+                borderRadius: '30px',
+                px: 5,
+                py: 2,
+                fontSize: '1.1rem',
+                fontWeight: 700,
+                textTransform: 'none',
+                '&:hover': {
+                  bgcolor: '#e6b8ff',
+                  transform: 'translateY(-2px)'
+                }
+              }}
+            >
+              Create Your Own Bio 🚀
+            </Button>
+          </Box>
+        </Container>
+      </Box>
     );
   }
 
   return (
-    <Container maxWidth="sm" sx={{ py: { xs: 3, md: 6 } }}>
-      {/* Profile Header */}
-      <Paper 
-        elevation={0}
-        sx={{ 
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          borderRadius: 3,
-          p: { xs: 3, md: 4 },
-          mb: 3,
-          textAlign: 'center',
-          color: 'white'
-        }}
-      >
-        <Box 
+    <Box sx={{ bgcolor: '#fafbfc', minHeight: '100vh', py: { xs: 4, md: 8 } }}>
+      <Container maxWidth="sm">
+        {/* Profile Header */}
+        <Paper 
+          elevation={0}
           sx={{ 
-            width: { xs: 80, md: 100 }, 
-            height: { xs: 80, md: 100 }, 
-            borderRadius: '50%',
-            bgcolor: 'white',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            mx: 'auto',
-            mb: { xs: 2, md: 3 }
+            bgcolor: '#eecbff',
+            borderRadius: '24px',
+            p: { xs: 4, md: 5 },
+            mb: 4,
+            textAlign: 'center',
+            boxShadow: '0 8px 32px rgba(238, 203, 255, 0.25)'
           }}
         >
-          <PersonIcon sx={{ fontSize: { xs: 40, md: 50 }, color: 'primary.main' }} />
-        </Box>
-        <Typography variant="h3" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: '1.8rem', md: '2.5rem' } }}>
-          {bio.name}
-        </Typography>
-        <Typography variant="subtitle1" sx={{ opacity: 0.9 }}>
-          Digital Business Card
-        </Typography>
-      </Paper>
-
-      {/* Bio Content */}
-      <Card elevation={0} sx={{ border: '2px solid', borderColor: 'divider', borderRadius: 3, mb: 3 }}>
-        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-          <Typography 
-            variant="body1" 
+          <Box 
             sx={{ 
-              fontSize: { xs: '1rem', md: '1.1rem' },
-              lineHeight: 1.8,
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word'
+              width: { xs: 90, md: 110 }, 
+              height: { xs: 90, md: 110 }, 
+              borderRadius: '24px',
+              bgcolor: 'white',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              mx: 'auto',
+              mb: { xs: 2, md: 3 },
+              boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
             }}
           >
-            {bio.bio}
-          </Typography>
-        </CardContent>
-      </Card>
-
-      {/* Footer Info */}
-      <Box sx={{ textAlign: 'center', color: 'text.secondary' }}>
-        {bio.createdAt && (
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
-            <CalendarMonthIcon sx={{ fontSize: 18, mr: 1 }} />
-            <Typography variant="body2">
-              Created {new Date(bio.createdAt).toLocaleDateString()}
-            </Typography>
+            <PersonIcon sx={{ fontSize: { xs: 50, md: 60 }, color: '#2d1b45' }} />
           </Box>
-        )}
-        
-        <Divider sx={{ my: 3 }} />
-        
-        <Typography variant="body2" sx={{ mb: 2 }}>
-          Want to create your own digital business card?
-        </Typography>
-        <Button
-          component={Link}
-          href="/bio-generator"
-          variant="outlined"
-          startIcon={<QrCode2Icon />}
-          size="small"
-        >
-          Create Your Bio
-        </Button>
-      </Box>
-    </Container>
+          <Typography variant="h3" sx={{ fontWeight: 800, mb: 1, fontSize: { xs: '2rem', md: '2.8rem' }, color: '#2d1b45' }}>
+            {bio.name}
+          </Typography>
+          <Typography variant="subtitle1" sx={{ color: '#6b5a80', fontSize: '1.1rem' }}>
+            Digital Bio
+          </Typography>
+        </Paper>
+
+        {/* Bio Content - Professional styling for the actual bio */}
+        <Card elevation={0} sx={{ 
+          bgcolor: 'white',
+          borderRadius: '20px',
+          mb: 4,
+          boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
+        }}>
+          <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+            <Typography 
+              variant="body1" 
+              sx={{ 
+                fontSize: { xs: '1.05rem', md: '1.15rem' },
+                lineHeight: 1.8,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
+                color: '#374151'
+              }}
+            >
+              {bio.bio}
+            </Typography>
+          </CardContent>
+        </Card>
+
+        {/* Footer Info */}
+        <Box sx={{ textAlign: 'center', color: '#6b5a80' }}>
+          {bio.createdAt && (
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 3 }}>
+              <CalendarMonthIcon sx={{ fontSize: 20, mr: 1, color: '#d4ffea' }} />
+              <Typography variant="body2" sx={{ fontSize: '0.95rem' }}>
+                Created {new Date(bio.createdAt).toLocaleDateString()}
+              </Typography>
+            </Box>
+          )}
+          
+          <Box sx={{ 
+            bgcolor: '#d4ffea',
+            borderRadius: '20px',
+            p: 3,
+            mt: 4
+          }}>
+            <Typography variant="body1" sx={{ mb: 2, color: '#0b4d2f', fontWeight: 600 }}>
+              Want your own digital bio? 
+            </Typography>
+            <Button
+              component={Link}
+              href="/bio-generator"
+              variant="contained"
+              startIcon={<QrCode2Icon />}
+              sx={{
+                bgcolor: '#2d1b45',
+                color: 'white',
+                borderRadius: '20px',
+                px: 4,
+                py: 1.5,
+                fontWeight: 600,
+                textTransform: 'none',
+                '&:hover': {
+                  bgcolor: '#1f1230',
+                  transform: 'translateY(-2px)'
+                }
+              }}
+            >
+              Create Your Bio & QR Code Here
+            </Button>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
   );
 }

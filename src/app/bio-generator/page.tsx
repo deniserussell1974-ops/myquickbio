@@ -29,7 +29,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import QRCode from "qrcode";
 import { Amplify } from "aws-amplify";
 import { generateClient } from "aws-amplify/data";
-import type { Schema } from "@/amplify/data/resource";
+import type { Schema } from "../../../amplify/data/resource";
 import outputs from "../../../amplify_outputs.json";
 
 // Configure Amplify
@@ -151,16 +151,17 @@ export default function BioGenerator() {
 
   if (showQR) {
     return (
-      <Container maxWidth="md" sx={{ py: { xs: 3, md: 6 } }}>
-        <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
-          <CheckCircleIcon sx={{ fontSize: { xs: 60, md: 80 }, color: "success.main", mb: 2 }} />
-          <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, color: 'success.main', fontSize: { xs: '1.8rem', md: '3.5rem' } }}>
-            Success!
-          </Typography>
-          <Typography variant="h5" color="text.secondary" sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}>
-            Your bio and QR code are ready to share
-          </Typography>
-        </Box>
+      <Box sx={{ bgcolor: '#fafbfc', minHeight: '100vh' }}>
+        <Container maxWidth="md" sx={{ py: { xs: 4, md: 8 } }}>
+          <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
+            <CheckCircleIcon sx={{ fontSize: { xs: 70, md: 90 }, color: "#22c55e", mb: 2 }} />
+            <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, color: '#2d1b45', fontSize: { xs: '2.2rem', md: '4rem' } }}>
+              You're all set! 🎉
+            </Typography>
+            <Typography variant="h5" sx={{ fontSize: { xs: '1.2rem', md: '1.6rem' }, color: '#6b5a80' }}>
+              Your QR code is ready to share with the world
+            </Typography>
+          </Box>
 
         <Stepper activeStep={activeStep} sx={{ mb: 6 }}>
           {steps.map((label) => (
@@ -170,13 +171,18 @@ export default function BioGenerator() {
           ))}
         </Stepper>
         
-        <Card elevation={0} sx={{ border: '2px solid', borderColor: 'success.light', borderRadius: 3 }}>
+        <Card elevation={0} sx={{ 
+          bgcolor: 'white',
+          borderRadius: '24px',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+          overflow: 'hidden'
+        }}>
           <CardContent sx={{ textAlign: "center", p: { xs: 3, md: 6 } }}>
-            <Typography variant="h4" sx={{ fontWeight: 600, mb: 1, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
+            <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: '1.8rem', md: '2.5rem' }, color: '#2d1b45' }}>
               {bioName}
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: { xs: 3, md: 4 } }}>
-              Your digital business card is live!
+            <Typography variant="body1" sx={{ mb: { xs: 3, md: 4 }, color: '#6b5a80', fontSize: '1.1rem' }}>
+              Your bio is live and ready to scan! 📍
             </Typography>
             
             <Paper 
@@ -213,19 +219,44 @@ export default function BioGenerator() {
                 size="large"
                 startIcon={<DownloadIcon />}
                 onClick={handleDownload}
-                sx={{ px: 3 }}
+                sx={{ 
+                  px: 4,
+                  py: 1.5,
+                  borderRadius: '20px',
+                  bgcolor: '#d4ffea',
+                  color: '#0b4d2f',
+                  fontWeight: 600,
+                  textTransform: 'none',
+                  '&:hover': {
+                    bgcolor: '#b9f3d1',
+                    transform: 'translateY(-2px)'
+                  }
+                }}
               >
-                Download QR Code
+                Download QR Code 📥
               </Button>
               <Button
                 variant="outlined"
                 size="large"
                 startIcon={copied ? <CheckCircleIcon /> : <ContentCopyIcon />}
                 onClick={handleCopyLink}
-                color={copied ? "success" : "primary"}
-                sx={{ px: 3 }}
+                sx={{ 
+                  px: 4,
+                  py: 1.5,
+                  borderRadius: '20px',
+                  borderColor: copied ? '#d4ffea' : '#eecbff',
+                  color: copied ? '#0b4d2f' : '#2d1b45',
+                  fontWeight: 600,
+                  textTransform: 'none',
+                  bgcolor: copied ? '#d4ffea20' : 'transparent',
+                  '&:hover': {
+                    borderColor: copied ? '#b9f3d1' : '#e6b8ff',
+                    bgcolor: copied ? '#d4ffea30' : '#eecbff20',
+                    transform: 'translateY(-2px)'
+                  }
+                }}
               >
-                {copied ? "Link Copied!" : "Copy Bio Link"}
+                {copied ? "Link Copied! ✅" : "Copy Bio Link 🔗"}
               </Button>
             </Box>
 
@@ -256,44 +287,92 @@ export default function BioGenerator() {
               startIcon={<RefreshIcon />}
               onClick={handleReset}
               fullWidth
-              sx={{ maxWidth: 300 }}
+              sx={{ 
+                maxWidth: 300,
+                borderRadius: '20px',
+                borderColor: '#eecbff',
+                color: '#2d1b45',
+                fontWeight: 600,
+                py: 1.5,
+                textTransform: 'none',
+                '&:hover': {
+                  borderColor: '#e6b8ff',
+                  bgcolor: '#eecbff20'
+                }
+              }}
             >
-              Create Another Bio
+              Create Another Bio 🔄
             </Button>
           </CardContent>
         </Card>
       </Container>
+      </Box>
     );
   }
 
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, md: 6 } }}>
-      <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
-        <QrCode2Icon sx={{ fontSize: { xs: 60, md: 80 }, color: "primary.main", mb: 2 }} />
-        <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, fontSize: { xs: '1.8rem', md: '3.5rem' } }}>
-          Create Your Bio
-        </Typography>
-        <Typography variant="h5" color="text.secondary" sx={{ fontSize: { xs: '1.1rem', md: '1.5rem' } }}>
-          Generate your digital business card in 60 seconds
-        </Typography>
-      </Box>
-
-      <Stepper activeStep={activeStep} sx={{ mb: { xs: 4, md: 6 } }}>
-        {steps.map((label) => (
-          <Step key={label}>
-            <StepLabel>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
-
-      <Card elevation={0} sx={{ border: '2px solid', borderColor: 'primary.light', borderRadius: 3 }}>
-        <CardContent sx={{ p: { xs: 3, md: 6 } }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: { xs: 3, md: 4 } }}>
-            <PersonIcon sx={{ fontSize: { xs: 24, md: 32 }, color: 'primary.main' }} />
-            <Typography variant="h4" sx={{ fontWeight: 600, fontSize: { xs: '1.5rem', md: '2.125rem' } }}>
-              Tell Us About Yourself
-            </Typography>
+    <Box sx={{ bgcolor: '#fafbfc', minHeight: '100vh' }}>
+      <Container maxWidth="md" sx={{ py: { xs: 4, md: 8 } }}>
+        <Box sx={{ textAlign: 'center', mb: { xs: 5, md: 7 } }}>
+          <Box sx={{ 
+            bgcolor: '#eecbff', 
+            width: { xs: 80, md: 100 },
+            height: { xs: 80, md: 100 },
+            borderRadius: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            mx: 'auto',
+            mb: 3,
+            boxShadow: '0 8px 24px rgba(238, 203, 255, 0.4)'
+          }}>
+            <QrCode2Icon sx={{ fontSize: { xs: 50, md: 60 }, color: "#2d1b45" }} />
           </Box>
+          <Typography variant="h2" sx={{ fontWeight: 800, mb: 2, fontSize: { xs: '2.2rem', md: '4rem' }, color: '#2d1b45' }}>
+            Create Your Bio 🎨
+          </Typography>
+          <Typography variant="h5" sx={{ fontSize: { xs: '1.2rem', md: '1.6rem' }, color: '#6b5a80' }}>
+            Your digital vibe in 60 seconds or less
+          </Typography>
+        </Box>
+
+        <Stepper activeStep={activeStep} sx={{ 
+          mb: { xs: 5, md: 7 },
+          '& .MuiStepIcon-root': {
+            color: '#d4ffea',
+            '&.Mui-active': { color: '#eecbff' },
+            '&.Mui-completed': { color: '#d4ffea' }
+          }
+        }}>
+          {steps.map((label) => (
+            <Step key={label}>
+              <StepLabel>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+
+        <Card elevation={0} sx={{ 
+          bgcolor: 'white',
+          borderRadius: '24px',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+          overflow: 'hidden'
+        }}>
+          <Box sx={{ bgcolor: '#d4ffea', p: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box sx={{ 
+                bgcolor: 'white', 
+                p: 1.5, 
+                borderRadius: '12px',
+                display: 'flex'
+              }}>
+                <PersonIcon sx={{ fontSize: { xs: 24, md: 32 }, color: '#0b4d2f' }} />
+              </Box>
+              <Typography variant="h4" sx={{ fontWeight: 700, fontSize: { xs: '1.6rem', md: '2.2rem' }, color: '#0b4d2f' }}>
+                Tell Us About You 💭
+              </Typography>
+            </Box>
+          </Box>
+          <CardContent sx={{ p: { xs: 3, md: 5 } }}>
 
           {error && (
             <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
@@ -303,16 +382,25 @@ export default function BioGenerator() {
 
           <TextField
             fullWidth
-            label="Your Name or Business Title"
+            label="Your Name"
             variant="outlined"
-            placeholder="e.g., Sarah Johnson, Interior Designer"
+            placeholder="What should we call you?"
             value={bioName}
             onChange={(e) => setBioName(e.target.value)}
             sx={{ 
               mb: { xs: 3, md: 4 },
               '& .MuiOutlinedInput-root': {
-                borderRadius: 2,
-                fontSize: { xs: '1rem', md: '1.1rem' }
+                borderRadius: '16px',
+                fontSize: { xs: '1rem', md: '1.1rem' },
+                '&:hover fieldset': {
+                  borderColor: '#eecbff',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: '#eecbff',
+                }
+              },
+              '& .MuiInputLabel-root.Mui-focused': {
+                color: '#2d1b45'
               }
             }}
           />
@@ -320,18 +408,27 @@ export default function BioGenerator() {
           <TextField
             fullWidth
             multiline
-            rows={{ xs: 6, md: 8 }}
+            rows={6}
             label="Your Bio (500 characters max)"
             variant="outlined"
-            placeholder="Share your story, expertise, contact information, or what makes you unique. This will be displayed when people scan your QR code!"
+            placeholder="Tell your story! What do you do? What makes you awesome? Drop your socials if you want 📱"
             value={bioText}
             onChange={(e) => setBioText(e.target.value.slice(0, 500))}
             sx={{ 
               mb: 2,
               '& .MuiOutlinedInput-root': {
-                borderRadius: 2,
-                fontSize: '1.1rem',
-                lineHeight: 1.6
+                borderRadius: '16px',
+                fontSize: { xs: '1rem', md: '1.1rem' },
+                lineHeight: 1.6,
+                '&:hover fieldset': {
+                  borderColor: '#eecbff',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: '#eecbff',
+                }
+              },
+              '& .MuiInputLabel-root.Mui-focused': {
+                color: '#2d1b45'
               }
             }}
           />
@@ -339,16 +436,23 @@ export default function BioGenerator() {
           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 4 }}>
             <Typography 
               variant="body2" 
-              color={bioText.length > 450 ? "error" : "text.secondary"}
-              sx={{ fontWeight: bioText.length > 450 ? 600 : 400 }}
+              sx={{ 
+                fontWeight: bioText.length > 450 ? 700 : 500,
+                color: bioText.length > 450 ? "#ff6b6b" : "#6b5a80"
+              }}
             >
               {bioText.length}/500 characters
             </Typography>
             {bioText.length > 400 && (
               <Chip 
-                label={`${500 - bioText.length} left`} 
+                label={`${500 - bioText.length} left! 🏃`} 
                 size="small" 
-                color={bioText.length > 450 ? "error" : "warning"}
+                sx={{
+                  bgcolor: bioText.length > 450 ? "#ffe0e0" : "#fff6e0",
+                  color: bioText.length > 450 ? "#ff6b6b" : "#f59e0b",
+                  borderColor: bioText.length > 450 ? "#ffb3b3" : "#fbbf24",
+                  fontWeight: 600
+                }}
                 variant="outlined"
               />
             )}
@@ -362,17 +466,27 @@ export default function BioGenerator() {
               disabled={!bioName.trim() || !bioText.trim() || isGenerating}
               endIcon={<QrCode2Icon />}
               sx={{ 
-                px: { xs: 4, md: 6 }, 
-                py: { xs: 1.5, md: 2 }, 
-                fontSize: { xs: '1rem', md: '1.2rem' },
-                borderRadius: 2,
-                boxShadow: 3,
+                px: { xs: 5, md: 7 }, 
+                py: { xs: 2, md: 2.5 }, 
+                fontSize: { xs: '1.1rem', md: '1.3rem' },
+                fontWeight: 700,
+                borderRadius: '30px',
+                bgcolor: '#eecbff',
+                color: '#2d1b45',
+                textTransform: 'none',
+                boxShadow: '0 8px 24px rgba(238, 203, 255, 0.4)',
                 '&:hover': {
-                  boxShadow: 6
+                  bgcolor: '#e6b8ff',
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 12px 32px rgba(238, 203, 255, 0.5)'
+                },
+                '&:disabled': {
+                  bgcolor: '#f5f5f5',
+                  color: '#999'
                 }
               }}
             >
-              {isGenerating ? "Creating Your QR Code..." : "Generate QR Code"}
+              {isGenerating ? "Creating magic... ✨" : "Generate My QR Code 🎯"}
             </Button>
           </Box>
 
@@ -400,5 +514,6 @@ export default function BioGenerator() {
         </CardContent>
       </Card>
     </Container>
+    </Box>
   );
 }

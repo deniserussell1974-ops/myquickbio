@@ -533,50 +533,7 @@
   .main-wrapper-content.active .left-sidebar-menu .sidebar-inner .sidebar-menu .sidebar-menu-link .title {
     display: none;
   }
-  .main-wrapper-content.active .left-sidebar-menu:hover {
-    width: 260px;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .burger-menu {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .logo {
-    padding: 18px 25px 16px;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .logo a {
-    justify-content: flex-start;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .logo a span {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .burger-menu {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner {
-    padding-left: 25px;
-    padding-right: 25px;
-    padding-top: 90px;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .sub-title {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary {
-    width: 91%;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
-    margin-right: 7px;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content .title, .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content .trezo-badge {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-expandIconWrapper {
-    display: inline-block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .MuiCollapse-entered {
-    display: block;
-  }
-  .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .sidebar-menu-link .title {
-    display: inline-block;
-  }
+  /* Removed hover expansion to prevent sidebar from expanding on hover */
   .main-wrapper-content.compact-sidebar {
     padding-left: 85px;
   }
@@ -635,50 +592,7 @@
   .main-wrapper-content.compact-sidebar .left-sidebar-menu .sidebar-inner .sidebar-menu .sidebar-menu-link .title {
     display: none;
   }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover {
-    width: 260px;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .burger-menu {
-    display: none !important;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .logo {
-    padding: 18px 25px 16px;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .logo a {
-    justify-content: flex-start;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .logo a span {
-    display: inline-block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .burger-menu {
-    display: inline-block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner {
-    padding-left: 25px;
-    padding-right: 25px;
-    padding-top: 90px;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .sub-title {
-    display: inline-block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary {
-    width: 91%;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
-    margin-right: 7px;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content .title, .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content .trezo-badge {
-    display: inline-block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-expandIconWrapper {
-    display: inline-block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .MuiCollapse-entered {
-    display: block;
-  }
-  .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .sidebar-menu-link .title {
-    display: inline-block;
-  }
+  /* Removed compact-sidebar hover expansion */
   [dir=rtl] .main-wrapper-content.active .left-sidebar-menu .sidebar-inner {
     padding-left: 10px;
     padding-right: 10px;
@@ -690,9 +604,7 @@
   [dir=rtl] .main-wrapper-content.active .left-sidebar-menu .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
     margin-left: 0;
   }
-  [dir=rtl] .main-wrapper-content.active .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
-    margin-left: 7px;
-  }
+  /* Removed RTL hover rule */
   [dir=rtl] .main-wrapper-content.compact-sidebar {
     padding-right: 85px;
     padding-left: 25px;
@@ -704,8 +616,6 @@
   [dir=rtl] .main-wrapper-content.compact-sidebar .left-sidebar-menu .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
     margin-left: 0;
   }
-  [dir=rtl] .main-wrapper-content.compact-sidebar .left-sidebar-menu:hover .sidebar-inner .sidebar-menu .mat-accordion .mat-summary .MuiAccordionSummary-content i {
-    margin-left: 7px;
-  }
+  /* Removed RTL compact hover rule */
 }
 /* Min width 1200px to Max width 1399px *//*# sourceMappingURL=left-sidebar-menu.css.map */

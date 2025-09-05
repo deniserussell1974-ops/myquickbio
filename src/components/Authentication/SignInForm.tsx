@@ -2,17 +2,21 @@
 
 import * as React from "react";
 import {
-  Grid,
   Button,
   Box,
   Typography,
   FormControl,
   TextField,
   Collapse,
+  Container,
+  Paper,
 } from "@mui/material";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import PersonIcon from '@mui/icons-material/Person';
+import EmailIcon from '@mui/icons-material/Email';
+import LockIcon from '@mui/icons-material/Lock';
 
 const SignInForm: React.FC = () => {
   const router = useRouter();
@@ -56,310 +60,313 @@ const SignInForm: React.FC = () => {
     setShowEmailLogin(!showEmailLogin);
   };
   return (
-    <>
-      <Box
-        className="auth-main-wrapper sign-in-area"
-        sx={{
-          py: { xs: "60px", md: "80px", lg: "100px", xl: "135px" },
-        }}
-      >
-        <Box
+    <Box
+      sx={{
+        height: '100vh',
+        width: '100vw',
+        background: 'linear-gradient(135deg, #eecbff 0%, #d4ffea 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        position: 'fixed',
+        top: 0,
+        left: 0
+      }}
+    >
+      <Container maxWidth="sm" sx={{ height: '100%', display: 'flex', alignItems: 'center' }}>
+        <Paper
+          elevation={0}
           sx={{
-            maxWidth: { sm: "500px", md: "1255px" },
-            mx: "auto !important",
-            px: "12px",
+            p: { xs: 3, sm: 4, md: 5 },
+            borderRadius: '24px',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+            bgcolor: 'white',
+            width: '100%',
+            maxHeight: '90vh',
+            overflowY: 'auto',
+            '&::-webkit-scrollbar': {
+              width: '6px',
+            },
+            '&::-webkit-scrollbar-track': {
+              bgcolor: 'transparent',
+            },
+            '&::-webkit-scrollbar-thumb': {
+              bgcolor: '#eecbff50',
+              borderRadius: '3px',
+            }
           }}
         >
-          <Grid
-            container
-            alignItems="center"
-            columnSpacing={{ xs: 1, sm: 2, md: 4, lg: 3 }}
-          >
-            <Grid size={{ xs: 12, md: 6, lg: 6, xl: 7 }}>
-              <Box
-                sx={{
-                  display: { xs: "none", md: "block" },
-                }}
-              >
-                <Image
-                  src="/images/sign-in.jpg"
-                  alt="sign-in-image"
-                  width={646}
-                  height={804}
-                  style={{
-                    borderRadius: "24px",
-                  }}
-                />
-              </Box>
-            </Grid>
+          {/* Logo and Title */}
+          <Box sx={{ textAlign: 'center', mb: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
+              <Typography sx={{ fontSize: '2rem', mr: 0.5 }}>✨</Typography>
+              <Typography sx={{ 
+                fontWeight: 800, 
+                fontSize: '1.5rem',
+                background: 'linear-gradient(90deg, #eecbff 0%, #d4ffea 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}>
+                MyQuickBio
+              </Typography>
+            </Box>
+            
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 700,
+                mb: 0.5,
+                color: '#2d1b45'
+              }}
+            >
+              Welcome Back! 👋
+            </Typography>
+            <Typography sx={{ color: '#6b5a80', fontSize: '0.9rem' }}>
+              Sign in to manage your digital bio
+            </Typography>
+          </Box>
 
-            <Grid size={{ xs: 12, md: 6, lg: 6, xl: 5 }}>
-              <Box
-                className="form-content"
-                sx={{
-                  paddingLeft: { xs: "0", lg: "10px" },
-                }}
-              >
-                <Box
-                  className="logo"
-                  sx={{
-                    mb: "23px",
-                  }}
-                >
-                  <Image
-                    src="/images/logo-big.svg"
-                    alt="logo"
-                    width={142}
-                    height={38}
-                  />
-                  <Image
-                    src="/images/white-logo.svg"
-                    className="d-none"
-                    alt="logo"
-                    width={142}
-                    height={38}
-                  />
-                </Box>
+          {/* Google Sign In */}
+          <Box sx={{ mb: 2 }}>
+            <Button
+              variant="outlined"
+              onClick={handleSocialLogin}
+              sx={{
+                width: "100%",
+                borderRadius: "20px",
+                padding: "10px 20px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "10px",
+                border: '2px solid #eecbff',
+                bgcolor: '#eecbff10',
+                color: '#2d1b45',
+                fontWeight: 600,
+                textTransform: 'none',
+                fontSize: '1rem',
+                '&:hover': {
+                  border: '2px solid #eecbff',
+                  bgcolor: '#eecbff30'
+                }
+              }}
+            >
+              <Image
+                src="/images/icons/google.svg"
+                alt="google"
+                width={25}
+                height={25}
+              />
+              Continue with Google
+            </Button>
+          </Box>
 
-                <Box
-                  className="title"
-                  sx={{
-                    mb: "23px",
-                  }}
-                >
+          {/* Divider */}
+          <Box sx={{ my: 2, textAlign: "center" }}>
+            <Typography 
+              variant="body2" 
+              sx={{ 
+                color: '#6b5a80',
+                fontSize: "14px",
+                mb: 2,
+                position: 'relative',
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  left: 0,
+                  top: '50%',
+                  width: '35%',
+                  height: '1px',
+                  bgcolor: '#eecbff50'
+                },
+                '&::after': {
+                  content: '""',
+                  position: 'absolute',
+                  right: 0,
+                  top: '50%',
+                  width: '35%',
+                  height: '1px',
+                  bgcolor: '#eecbff50'
+                }
+              }}
+            >
+              or
+            </Typography>
+            
+            {/* Toggle for email login */}
+            <Button
+              onClick={toggleEmailLogin}
+              startIcon={<EmailIcon />}
+              sx={{
+                textTransform: "none",
+                color: '#0b4d2f',
+                fontSize: "14px",
+                fontWeight: 600,
+                bgcolor: '#d4ffea30',
+                px: 3,
+                py: 1,
+                borderRadius: '20px',
+                "&:hover": {
+                  bgcolor: '#d4ffea50'
+                }
+              }}
+            >
+              {showEmailLogin ? 'Hide email login' : 'Use email instead'}
+            </Button>
+          </Box>
+
+          {/* Collapsible email form */}
+          <Collapse in={showEmailLogin}>
+            <Box 
+              component="form" 
+              onSubmit={handleFormSubmit}
+            >
+              <Box mb={2}>
+                <FormControl fullWidth>
                   <Typography
-                    variant="h1"
-                    className="text-black"
+                    component="label"
                     sx={{
-                      fontSize: { xs: "22px", sm: "25px", lg: "28px" },
-                      mb: "7px",
-                      fontWeight: "600",
+                      fontWeight: 600,
+                      fontSize: "14px",
+                      mb: 1,
+                      display: "block",
+                      color: '#2d1b45'
                     }}
                   >
-                    Welcome back to Chill App!
+                    Email Address
                   </Typography>
 
-                  <Typography sx={{ fontWeight: "500", fontSize: "16px" }}>
-                    Sign In with social account or enter your details
-                  </Typography>
-                </Box>
+                  <TextField
+                    placeholder="your@email.com"
+                    variant="outlined"
+                    id="email"
+                    name="email"
+                    InputProps={{
+                      startAdornment: <EmailIcon sx={{ mr: 1, color: '#6b5a80' }} />
+                    }}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "16px",
+                        bgcolor: '#fafbfc',
+                        "& fieldset": {
+                          borderColor: '#eecbff50',
+                          borderWidth: '2px'
+                        },
+                        "&:hover fieldset": {
+                          borderColor: '#eecbff',
+                        },
+                        "&.Mui-focused fieldset": {
+                          borderColor: '#eecbff',
+                        },
+                      },
+                    }}
+                  />
+                </FormControl>
+              </Box>
 
-                <Box
-                  className="with-socials"
-                  sx={{
-                    mb: "20px",
+              <Box mb={2}>
+                <FormControl fullWidth>
+                  <Typography
+                    component="label"
+                    sx={{
+                      fontWeight: 600,
+                      fontSize: "14px",
+                      mb: 1,
+                      display: "block",
+                      color: '#2d1b45'
+                    }}
+                  >
+                    Password
+                  </Typography>
+
+                  <TextField
+                    placeholder="Enter your password"
+                    variant="outlined"
+                    type="password"
+                    id="password"
+                    name="password"
+                    InputProps={{
+                      startAdornment: <LockIcon sx={{ mr: 1, color: '#6b5a80' }} />
+                    }}
+                    sx={{
+                      "& .MuiOutlinedInput-root": {
+                        borderRadius: "16px",
+                        bgcolor: '#fafbfc',
+                        "& fieldset": {
+                          borderColor: '#eecbff50',
+                          borderWidth: '2px'
+                        },
+                        "&:hover fieldset": {
+                          borderColor: '#eecbff',
+                        },
+                        "&.Mui-focused fieldset": {
+                          borderColor: '#eecbff',
+                        },
+                      },
+                    }}
+                  />
+                </FormControl>
+              </Box>
+
+              <Box mb={1.5} sx={{ textAlign: 'right' }}>
+                <Link
+                  href="/authentication/forgot-password/"
+                  style={{
+                    fontWeight: 600,
+                    fontSize: '13px',
+                    color: '#6b5a80',
+                    textDecoration: 'none'
                   }}
                 >
-                  <Button
-                    variant="outlined"
-                    className="border bg-white"
-                    onClick={handleSocialLogin}
-                    sx={{
-                      width: "100%",
-                      borderRadius: "8px",
-                      padding: "10.5px 20px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "10px",
-                    }}
-                  >
-                    <Image
-                      src="/images/icons/google.svg"
-                      alt="google"
-                      width={25}
-                      height={25}
-                    />
-                    <Typography sx={{ fontWeight: 500, color: "#757575" }}>
-                      Sign in with Google
-                    </Typography>
-                  </Button>
-                </Box>
-
-                {/* Divider with OR text */}
-                <Box sx={{ my: 3, textAlign: "center" }}>
-                  <Typography 
-                    variant="body2" 
-                    sx={{ 
-                      color: "text.secondary",
-                      fontSize: "14px",
-                      mb: 2
-                    }}
-                  >
-                    ──── OR ────
-                  </Typography>
-                  
-                  {/* Toggle link for email login */}
-                  <Button
-                    onClick={toggleEmailLogin}
-                    sx={{
-                      textTransform: "none",
-                      color: "#605dff",
-                      fontSize: "14px",
-                      fontWeight: 500,
-                      "&:hover": {
-                        backgroundColor: "transparent",
-                        textDecoration: "underline"
-                      }
-                    }}
-                    startIcon={
-                      <Typography sx={{ fontSize: "16px" }}>
-                        {showEmailLogin ? "▲" : "▼"}
-                      </Typography>
-                    }
-                  >
-                    Use email instead
-                  </Button>
-                </Box>
-
-                {/* Collapsible email form */}
-                <Collapse in={showEmailLogin}>
-                <Box 
-                  component="form" 
-                  onSubmit={handleFormSubmit}
-                >
-                  <Box mb="15px">
-                    <FormControl fullWidth>
-                      <Typography
-                        component="label"
-                        sx={{
-                          fontWeight: "500",
-                          fontSize: "14px",
-                          mb: "10px",
-                          display: "block",
-                        }}
-                        className="text-black"
-                      >
-                        Email Address
-                      </Typography>
-
-                      <TextField
-                        label="example&#64;trezo.com"
-                        variant="filled"
-                        id="email"
-                        name="email"
-                        sx={{
-                          "& .MuiInputBase-root": {
-                            border: "1px solid #D5D9E2",
-                            backgroundColor: "#fff",
-                            borderRadius: "7px",
-                          },
-                          "& .MuiInputBase-root::before": {
-                            border: "none",
-                          },
-                          "& .MuiInputBase-root:hover::before": {
-                            border: "none",
-                          },
-                          "& .MuiInputBase-root:hover:hover:not(.Mui-disabled, .Mui-error)::before":
-                            {
-                              border: "none",
-                            },
-                        }}
-                      />
-                    </FormControl>
-                  </Box>
-
-                  <Box mb="15px">
-                    <FormControl fullWidth>
-                      <Typography
-                        component="label"
-                        sx={{
-                          fontWeight: "500",
-                          fontSize: "14px",
-                          mb: "10px",
-                          display: "block",
-                        }}
-                        className="text-black"
-                      >
-                        Password
-                      </Typography>
-
-                      <TextField
-                        label="Type Password"
-                        variant="filled"
-                        type="password"
-                        id="password"
-                        name="password"
-                        sx={{
-                          "& .MuiInputBase-root": {
-                            border: "1px solid #D5D9E2",
-                            backgroundColor: "#fff",
-                            borderRadius: "7px",
-                          },
-                          "& .MuiInputBase-root::before": {
-                            border: "none",
-                          },
-                          "& .MuiInputBase-root:hover::before": {
-                            border: "none",
-                          },
-                          "& .MuiInputBase-root:hover:hover:not(.Mui-disabled, .Mui-error)::before":
-                            {
-                              border: "none",
-                            },
-                        }}
-                      />
-                    </FormControl>
-                  </Box>
-
-                  <Box mb="20px">
-                    <Link
-                      href="/authentication/forgot-password/"
-                      className="text-primary"
-                      style={{
-                        fontWeight: "500",
-                      }}
-                    >
-                      Forgot Password?
-                    </Link>
-                  </Box>
-
-                  <Box mb="20px">
-                    <Button
-                      type="submit"
-                      variant="contained" 
-                      sx={{
-                        textTransform: "capitalize",
-                        borderRadius: "6px",
-                        fontWeight: "500",
-                        fontSize: { xs: "13px", sm: "16px" },
-                        padding: { xs: "10px 20px", sm: "10px 24px" },
-                        color: "#fff !important",
-                        boxShadow: "none",
-                        width: "100%",
-
-                        // Disabled state styles
-                        "&.Mui-disabled": {
-                          backgroundColor: "#000", // Light gray background
-                          color: "#9e9e9e !important", // Darker gray text
-                          cursor: "not-allowed",
-                        },
-                      }}
-                    >
-                      <i className="material-symbols-outlined mr-5">login</i>
-                      Sign In
-                    </Button>
-                  </Box>
-
-                  <Typography>
-                    Don't have an account.{" "}
-                    <Link
-                      href="/authentication/sign-up/"
-                      className="text-primary"
-                      style={{
-                        fontWeight: "500",
-                      }}
-                    >
-                      Sign Up
-                    </Link>
-                  </Typography>
-                </Box>
-                </Collapse>
+                  Forgot Password?
+                </Link>
               </Box>
-            </Grid>
-          </Grid>
-        </Box>
-      </Box>
-    </>
+
+              <Box mb={2}>
+                <Button
+                  type="submit"
+                  variant="contained" 
+                  sx={{
+                    textTransform: "none",
+                    borderRadius: "20px",
+                    fontWeight: 700,
+                    fontSize: '1rem',
+                    padding: "10px 24px",
+                    width: "100%",
+                    bgcolor: '#eecbff',
+                    color: '#2d1b45',
+                    boxShadow: 'none',
+                    '&:hover': {
+                      bgcolor: '#e6b8ff',
+                      transform: 'translateY(-2px)',
+                      boxShadow: '0 4px 12px rgba(238, 203, 255, 0.4)'
+                    }
+                  }}
+                >
+                  Sign In 🚀
+                </Button>
+              </Box>
+
+              <Typography sx={{ textAlign: 'center', color: '#6b5a80' }}>
+                Don't have an account?{" "}
+                <Link
+                  href="/authentication/sign-up/"
+                  style={{
+                    fontWeight: 600,
+                    color: '#0b4d2f',
+                    textDecoration: 'none'
+                  }}
+                >
+                  Sign Up
+                </Link>
+              </Typography>
+            </Box>
+          </Collapse>
+        </Paper>
+      </Container>
+    </Box>
   );
 };
 

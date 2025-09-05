@@ -10,23 +10,28 @@ const Footer: React.FC = () => {
         className="footer-area"
         sx={{
           textAlign: "center",
-          bgcolor: "#fff",
-          borderRadius: "7px 7px 0 0",
-          padding: "20px 25px",
+          bgcolor: "#fff",  // White background
+          borderTop: '2px solid #eecbff30',
+          borderRadius: "20px 20px 0 0",
+          padding: "15px 25px",
+          mt: 3
         }}
       >
-        <Typography>
-          © <span className="text-purple">Trezo</span> is Proudly Owned by{" "}
-          <a
-            href="https://envytheme.com/"
-            target="_blank"
-            className="text-primary"
-            style={{
-              textDecoration: "none",
-            }}
-          >
-            EnvyTheme
-          </a>
+        <Typography sx={{ color: '#6b5a80', fontSize: '0.95rem' }}>
+          © 2025{" "}
+          <span style={{ 
+            fontWeight: 700,
+            backgroundImage: 'linear-gradient(90deg, #c77dff 0%, #7dd3c0 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text'
+          }}>
+            MyQuickBio
+          </span>
+          {" "}• Proudly Owned by{" "}
+          <span style={{ fontWeight: 600, color: '#2d1b45' }}>
+            Denise
+          </span>
         </Typography>
       </Box>
     </>
