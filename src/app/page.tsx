@@ -88,6 +88,7 @@ export default function Home() {
             >
               {existingBioSlug ? "View Your Bio 👀" : "Create Your Bio & QR Code 🚀"}
             </Button>
+            {/* Edit Bio button temporarily disabled - not working
             {existingBioSlug && (
               <Button
                 component={Link}
@@ -112,7 +113,7 @@ export default function Home() {
               >
                 Edit Bio ✏️
               </Button>
-            )}
+            )} */}
           </Box>
         </Container>
       </Box>
