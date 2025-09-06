@@ -1,48 +1,50 @@
-# 🚀 Chill Amplify Template
-## The Revolutionary Component-First Development Framework
+# 🎯 MyQuickBio - Digital Business Card via QR Code
+## Production-Ready MVP with One-Bio-Per-Device Limit
 
-This isn't just another starter template. This is a **paradigm shift** in how AI and humans build web applications - eliminating the biggest bottlenecks in modern frontend development.
+A streamlined web application where users create a digital bio, get a QR code, and share their story with a simple scan. Built with Next.js, MUI, and AWS Amplify.
 
-## 🎯 The Revolutionary Strategy
+## 🌐 Live Production URL
+**https://denise.chinchilla-ai.com**
 
-**The Problem We Solved:**
-Traditional development wastes 60-80% of time on repetitive UI decisions, layout struggles, and component inconsistencies. AI gets stuck asking "where should I put this button?" instead of solving business problems. Students spend weeks learning CSS positioning instead of building features.
+## ✨ Core Features
 
-**Our Solution:**
-We strategically sourced a professional MUI-based Next.js template (avoiding unstable Tailwind versions) and transformed it into a **component-first development ecosystem**. Every UI element - buttons, forms, sliders, cards, layouts - already exists as battle-tested, consistent components.
+### What Users Can Do:
+- 📝 **Create a Bio** - Enter name and 500-character story
+- 🔗 **Get Instant QR Code** - Downloadable PNG for printing/sharing
+- 👀 **Share with Anyone** - QR code links to permanent bio page
+- 🔄 **Update Existing Bio** - One bio per device (localStorage tracking)
 
-**The Result:**
-- 🤖 **AI codes 5-10x faster** - no UI decision paralysis
-- 🎯 **Zero frontend errors** - components are pre-tested and consistent  
-- 📐 **Perfect alignment every time** - no layout debugging
-- 🧠 **Focus on logic, not styling** - build features, not interfaces
-- 🎓 **Students ship on Day 1** - skip months of CSS learning
+### Technical Implementation:
+- **Frontend**: Next.js 15.5 + Material-UI v7
+- **Backend**: AWS Amplify Gen 2 (DynamoDB + AppSync GraphQL)
+- **Hosting**: AWS Amplify with auto-deploy from GitHub
+- **Data**: Real cloud persistence, not localStorage
+- **Limit**: One bio per device using fingerprinting
 
-## ⚡ Current Template State
+## 📱 User Flow
 
-### What You Get Out of the Box:
-- ✅ **Clean Dashboard Layout** - Professional app-first interface
-- ✅ **Minimal Sidebar Navigation** - Just Home + easily expandable
-- ✅ **Professional TopNavbar** - Search, profile, notifications, dark mode
-- ✅ **Working Page Examples** - Home dashboard + News feed
-- ✅ **Fast Compilation** - Only essential pages, no bloat
-- ✅ **Hidden Component Arsenal** - 100+ MUI components ready to use
+1. **First Visit**: User sees "Create Your Bio & QR Code" button
+2. **Create Bio**: Enter name + bio (500 char limit)
+3. **Get QR Code**: Instant generation, downloadable PNG
+4. **Share**: Others scan QR → See bio page
+5. **Return Visit**: "View Your Bio" button appears
+6. **Update**: Can modify existing bio anytime
 
-### Architecture Highlights:
+## 🏗️ Project Structure
+
 ```
 src/
 ├── app/
-│   ├── layout.tsx          # Root layout with providers
-│   ├── page.tsx            # Clean dashboard homepage
-│   └── news/
-│       └── page.tsx        # Example news feed page
+│   ├── page.tsx              # Homepage with smart buttons
+│   ├── bio-generator/        # Bio creation/update page
+│   ├── bio/[slug]/          # Public bio display pages
+│   └── subscription/        # Pricing tiers (UI only)
 ├── components/
-│   └── Layout/
-│       ├── LeftSidebarMenu.tsx  # Minimal 100-line sidebar
-│       ├── TopNavbar/           # Full-featured navbar
-│       └── Footer.tsx           # Standard footer
-└── providers/
-    └── LayoutProvider.tsx  # Smart layout control
+│   └── Layout/             # Navigation components
+├── amplify/
+│   └── data/
+│       └── resource.ts     # Bio model definition
+└── amplify_outputs.json    # AWS configuration
 ```
 
 ## 🤖 AI Instructions - How to Add Features
