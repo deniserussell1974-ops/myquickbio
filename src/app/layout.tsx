@@ -27,8 +27,8 @@ import theme from "@/theme";
 import LayoutProvider from "@/providers/LayoutProvider";
 
 export const metadata = {
-  title: "Chill Components - AI-Powered Component Library",
-  description: "A comprehensive React component library built with Material-UI and AWS Amplify",
+  title: "MyQuickBio - Digital Business Card via QR Code",
+  description: "Create your digital bio, get a QR code, and share your story with a simple scan",
 };
 
 export default function RootLayout(props: { children: React.ReactNode }) {
