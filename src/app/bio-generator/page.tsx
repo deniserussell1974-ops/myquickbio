@@ -62,6 +62,48 @@ export default function BioGenerator() {
   const [bioSlug, setBioSlug] = useState("");
   const [error, setError] = useState("");
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState("");
+  const [existingBio, setExistingBio] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Check for existing bio on component mount
+  useEffect(() => {
+    const checkExistingBio = async () => {
+      const storedBio = localStorage.getItem('myQuickBio');
+      if (storedBio) {
+        try {
+          const bioData = JSON.parse(storedBio);
+          // Fetch the bio from database to get current data
+          const { data } = await client.models.Bio.get({ slug: bioData.slug });
+          if (data) {
+            setExistingBio(data);
+            setBioName(data.name);
+            setBioText(data.bio);
+            setBioSlug(data.slug);
+            setShowQR(true);
+            setActiveStep(2);
+            
+            // Generate QR for existing bio
+            const bioUrl = `${window.location.origin}/bio/${data.slug}`;
+            const qrDataUrl = await QRCode.toDataURL(bioUrl, {
+              width: 300,
+              margin: 2,
+              color: {
+                dark: '#2d1b45',
+                light: '#ffffff',
+              },
+            });
+            setQrCodeDataUrl(qrDataUrl);
+          }
+        } catch (error) {
+          console.error('Error loading existing bio:', error);
+          localStorage.removeItem('myQuickBio');
+        }
+      }
+      setIsLoading(false);
+    };
+    
+    checkExistingBio();
+  }, []);
 
   const handleGenerateQR = async () => {
     if (!bioName.trim() || !bioText.trim()) {
@@ -74,33 +116,56 @@ export default function BioGenerator() {
     setError("");
 
     try {
-      // Generate unique slug
-      const slug = generateSlug(bioName);
+      let bioData;
+      let slug;
       
-      // Save bio to DynamoDB via Amplify Data
-      const { data, errors } = await client.models.Bio.create({
-        slug: slug,
-        name: bioName,
-        bio: bioText,
-      });
+      if (existingBio) {
+        // Update existing bio
+        slug = existingBio.slug;
+        const { data, errors } = await client.models.Bio.update({
+          slug: slug,
+          name: bioName,
+          bio: bioText,
+        });
+        
+        if (errors || !data) {
+          console.error('GraphQL errors:', errors);
+          setError("Failed to update bio. Please try again.");
+          setIsGenerating(false);
+          return;
+        }
+        
+        bioData = data;
+      } else {
+        // Create new bio
+        slug = generateSlug(bioName);
+        const { data, errors } = await client.models.Bio.create({
+          slug: slug,
+          name: bioName,
+          bio: bioText,
+        });
 
-      if (errors) {
-        console.error('GraphQL errors:', errors);
-        setError("Failed to save bio. Please try again.");
-        setIsGenerating(false);
-        return;
+        if (errors || !data) {
+          console.error('GraphQL errors:', errors);
+          setError("Failed to save bio. Please try again.");
+          setIsGenerating(false);
+          return;
+        }
+        
+        bioData = data;
       }
 
-      if (!data) {
-        setError("Failed to save bio. Please try again.");
-        setIsGenerating(false);
-        return;
-      }
-
-      setBioSlug(data.slug);
+      setBioSlug(bioData.slug);
+      
+      // Store bio info in localStorage for device fingerprinting
+      localStorage.setItem('myQuickBio', JSON.stringify({
+        slug: bioData.slug,
+        name: bioData.name,
+        createdAt: Date.now()
+      }));
 
       // Generate real QR code
-      const bioUrl = `${window.location.origin}/bio/${data.slug}`;
+      const bioUrl = `${window.location.origin}/bio/${bioData.slug}`;
       const qrDataUrl = await QRCode.toDataURL(bioUrl, {
         width: 400,
         margin: 2,
@@ -140,6 +205,8 @@ export default function BioGenerator() {
   };
 
   const handleReset = () => {
+    // Clear localStorage to allow creating a new bio (admin/testing only)
+    localStorage.removeItem('myQuickBio');
     setBioName("");
     setBioText("");
     setShowQR(false);
@@ -147,6 +214,7 @@ export default function BioGenerator() {
     setError("");
     setQrCodeDataUrl("");
     setBioSlug("");
+    setExistingBio(null);
   };
 
   if (showQR) {
@@ -379,6 +447,17 @@ export default function BioGenerator() {
               {error}
             </Alert>
           )}
+          
+          {existingBio && (
+            <Alert severity="info" sx={{ mb: 3, borderRadius: 2, bgcolor: '#eecbff20', color: '#2d1b45' }}>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                Welcome back! 👋
+              </Typography>
+              <Typography variant="body2">
+                You already have a bio. Updating it will replace your current one.
+              </Typography>
+            </Alert>
+          )}
 
           <TextField
             fullWidth
@@ -486,7 +565,7 @@ export default function BioGenerator() {
                 }
               }}
             >
-              {isGenerating ? "Creating magic... ✨" : "Generate My QR Code 🎯"}
+              {isGenerating ? (existingBio ? "Updating... ✨" : "Creating magic... ✨") : (existingBio ? "Update My Bio 🔄" : "Generate My QR Code 🎯")}
             </Button>
           </Box>
 

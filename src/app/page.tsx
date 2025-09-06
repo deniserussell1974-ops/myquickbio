@@ -1,10 +1,29 @@
+"use client";
+
 import * as React from "react";
+import { useState, useEffect } from "react";
 import { Box, Typography, Button, Card, CardContent, Container } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import QrCode2Icon from "@mui/icons-material/QrCode2";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 import Link from "next/link";
 
 export default function Home() {
+  const [existingBioSlug, setExistingBioSlug] = useState<string | null>(null);
+  
+  useEffect(() => {
+    // Check if user has an existing bio
+    const storedBio = localStorage.getItem('myQuickBio');
+    if (storedBio) {
+      try {
+        const bioData = JSON.parse(storedBio);
+        setExistingBioSlug(bioData.slug);
+      } catch (error) {
+        console.error('Error parsing stored bio:', error);
+      }
+    }
+  }, []);
+  
   return (
     <Box sx={{ bgcolor: '#fafbfc' }}>
       {/* Hero Section */}
@@ -35,31 +54,66 @@ export default function Home() {
           <Typography variant="h5" sx={{ mb: 3, fontWeight: 400, fontSize: { xs: '1rem', md: '1.2rem' } }}>
             Your digital vibe check in seconds. Share your story with a simple scan! 
           </Typography>
-          <Button
-            component={Link}
-            href="/bio-generator"
-            variant="contained"
-            size="large"
-            sx={{ 
-              bgcolor: '#d4ffea', 
-              color: '#0b4d2f',
-              px: 4, 
-              py: 1.5,
-              fontSize: '1rem',
-              fontWeight: 700,
-              borderRadius: '30px',
-              textTransform: 'none',
-              boxShadow: '0 8px 24px rgba(212, 255, 234, 0.5)',
-              '&:hover': {
-                bgcolor: '#b9f3d1',
-                transform: 'translateY(-2px)',
-                boxShadow: '0 12px 32px rgba(212, 255, 234, 0.6)'
-              }
-            }}
-            startIcon={<QrCode2Icon />}
-          >
-            Create Your Bio & QR Code 🚀
-          </Button>
+          <Box sx={{ 
+            display: 'flex', 
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: { xs: 2, sm: 2 },
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: { xs: '100%', sm: 'auto' }
+          }}>
+            <Button
+              component={Link}
+              href={existingBioSlug ? `/bio/${existingBioSlug}` : "/bio-generator"}
+              variant="contained"
+              size="large"
+              startIcon={existingBioSlug ? <VisibilityIcon /> : <QrCode2Icon />}
+              sx={{ 
+                bgcolor: '#d4ffea', 
+                color: '#0b4d2f',
+                px: 4, 
+                py: 1.5,
+                fontSize: '1rem',
+                fontWeight: 700,
+                borderRadius: '30px',
+                textTransform: 'none',
+                boxShadow: '0 8px 24px rgba(212, 255, 234, 0.5)',
+                width: { xs: '280px', sm: 'auto' },
+                '&:hover': {
+                  bgcolor: '#b9f3d1',
+                  transform: 'translateY(-2px)',
+                  boxShadow: '0 12px 32px rgba(212, 255, 234, 0.6)'
+                }
+              }}
+            >
+              {existingBioSlug ? "View Your Bio 👀" : "Create Your Bio & QR Code 🚀"}
+            </Button>
+            {existingBioSlug && (
+              <Button
+                component={Link}
+                href="/bio-generator"
+                variant="outlined"
+                size="large"
+                sx={{ 
+                  color: '#2d1b45',
+                  borderColor: '#2d1b45',
+                  px: 4, 
+                  py: 1.5,
+                  fontSize: '1rem',
+                  fontWeight: 700,
+                  borderRadius: '30px',
+                  textTransform: 'none',
+                  width: { xs: '280px', sm: 'auto' },
+                  '&:hover': {
+                    borderColor: '#2d1b45',
+                    bgcolor: 'rgba(45, 27, 69, 0.05)'
+                  }
+                }}
+              >
+                Edit Bio ✏️
+              </Button>
+            )}
+          </Box>
         </Container>
       </Box>
 
