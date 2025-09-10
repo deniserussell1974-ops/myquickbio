@@ -237,22 +237,19 @@ const TopNavbar: React.FC<TopNavbarProps> = ({ toggleActive }) => {
                   
                   {user && (
                     <MenuItem
-                      component={Link}
-                      href="/subscription"
-                      onClick={handleClose}
+                      disabled
                       sx={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: 1.5,
                         px: 2,
                         py: 1.5,
-                        '&:hover': {
-                          bgcolor: '#eecbff20'
-                        }
+                        opacity: 0.5,
+                        cursor: 'not-allowed'
                       }}
                     >
-                      <CardMembershipIcon sx={{ fontSize: 20, color: '#eecbff' }} />
-                      <Typography>Subscription</Typography>
+                      <CardMembershipIcon sx={{ fontSize: 20, color: '#ccc' }} />
+                      <Typography sx={{ color: '#999' }}>Subscription (Coming Soon)</Typography>
                     </MenuItem>
                   )}
                   
