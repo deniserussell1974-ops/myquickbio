@@ -1,3 +1,4 @@
+http://*    https://:splat    301!
 /login    /    302
 /signup   /    302
 /subscribe /   302
