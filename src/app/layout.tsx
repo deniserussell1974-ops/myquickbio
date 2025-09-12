@@ -29,7 +29,7 @@ import LayoutProvider from "@/providers/LayoutProvider";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "MyQuickBio - Digital Business Card via QR Code",
+  title: "MyQuickBio - Find Your Tribe",
   description: "Create your digital bio, get a QR code, and share your story with a simple scan. Perfect for networking, events, and marketing materials.",
   keywords: "digital business card, QR code, bio generator, personal profile, networking, digital marketing",
   authors: [{ name: "MyQuickBio" }],
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "MyQuickBio - Digital Business Card via QR Code",
+    title: "MyQuickBio - Find Your Tribe",
     description: "Create your digital bio, get a QR code, and share your story with a simple scan. Perfect for networking, events, and marketing materials.",
     url: 'https://myquickbio.me',
     siteName: 'MyQuickBio',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'MyQuickBio - Create Your Digital Business Card',
+        alt: 'MyQuickBio - Find Your Tribe',
       }
     ],
     locale: 'en_US',
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "MyQuickBio - Digital Business Card via QR Code",
+    title: "MyQuickBio - Find Your Tribe",
     description: "Create your digital bio, get a QR code, and share your story with a simple scan.",
     images: ['/og-image.png'],
   },
